@@ -78,7 +78,11 @@ body.mobile-cloud-reader .card-actions{display:none!important}
   .note{font-size:15px;line-height:1.75}
 }
 </style>
-<script src="./adventure-shared.js"></script>
+<script src="./adventure-shared.js?v=book1"></script>
+<link rel="stylesheet" href="./media-upload.css?v=book1">
+<link rel="stylesheet" href="./image-fields.css?v=book1">
+<script defer src="./media-upload.js?v=book1"></script>
+<script src="./image-fields.js?v=book1"></script>
 </head>
 <body>
 <header>
@@ -244,61 +248,9 @@ function setSyncStatus(state,text){
   el.className='sync-status '+state;
   tx.textContent=text;
 }
-function extractDriveFileId(url){
-  const raw=(url||'').trim();
-  if(!raw)return '';
-  const patterns=[
-    /lh3\.googleusercontent\.com\/d\/([^/=?#]+)/,
-    /drive\.google\.com\/file\/d\/([^/?#]+)/,
-    /drive\.google\.com\/open\?id=([^&#]+)/,
-    /drive\.google\.com\/uc\?id=([^&#]+)/,
-    /[?&]id=([^&#]+)/
-  ];
-  for(const p of patterns){
-    const m=raw.match(p);
-    if(m&&m[1])return decodeURIComponent(m[1]);
-  }
-  return '';
-}
-function normalizeImageUrl(url){
-  return imageUrlCandidates(url)[0]||'';
-}
-function imageUrlCandidates(url){
-  const raw=(url||'').trim();
-  if(!raw)return [];
-  const id=extractDriveFileId(raw);
-  const urls=[];
-  if(id){
-    const enc=encodeURIComponent(id);
-    urls.push(`https://lh3.googleusercontent.com/d/${enc}=w1200`);
-    urls.push(`https://drive.google.com/thumbnail?id=${enc}&sz=w1200`);
-    urls.push(`https://drive.google.com/uc?export=view&id=${enc}`);
-  }
-  urls.push(raw);
-  return [...new Set(urls)];
-}
-function retryImage(img,url){
-  const urls=imageUrlCandidates(url);
-  const next=Number(img.dataset.imageTry||0)+1;
-  if(next<urls.length){
-    img.dataset.imageTry=String(next);
-    img.src=urls[next];
-    return true;
-  }
-  return false;
-}
-function setImageWithFallback(img,url,onFail){
-  const urls=imageUrlCandidates(url);
-  if(!img||!urls.length){onFail&&onFail();return;}
-  img.dataset.imageTry='0';
-  img.onerror=()=>{if(!retryImage(img,url)){img.onerror=null;onFail&&onFail();}};
-  img.src=urls[0];
-}
-function openableImageUrl(url){
-  const raw=(url||'').trim();
-  const id=extractDriveFileId(raw);
-  return id?`https://drive.google.com/file/d/${encodeURIComponent(id)}/view?usp=sharing`:raw;
-}
+function normalizeImageUrl(url){return AdventureClues.safeUrl(url);}
+function setImageWithFallback(img,url,onFail){AdventureClues.showImage(img,url,onFail);}
+function openableImageUrl(url){return AdventureClues.original(url);}
 function readLocalApp(){
   try{return JSON.parse(localStorage.getItem(APP_KEY)||localStorage.getItem(LEGACY_APP_KEY)||'{}');}
   catch{return {};}
@@ -396,6 +348,7 @@ function syncNodesIntoEntries(app){
     if(existing){
       if(!n.entityId){n.entityId=existing.id;changed=true;}
       if(existing.sourceNodeId!==n.id){existing.sourceNodeId=n.id;changed=true;}
+      if(!existing.clueIds?.length && n.clueIds?.length){existing.clueIds=n.clueIds;changed=true;}
       const nodeType=nodeEntityType(n.tag);
       const nodeImage=normalizeImageUrl(n.imageUrl||'');
       const nodeImageWidth=normalizeImageWidth(n.imageWidth);
@@ -414,6 +367,7 @@ function syncNodesIntoEntries(app){
         imageWidth:normalizeImageWidth(n.imageWidth),
         note:n.note||'',
         sourceNodeId:n.id,
+        clueIds:n.clueIds||[],
         created:n.created||new Date().toLocaleDateString('zh-TW')
       };
       entries.push(created);
@@ -463,7 +417,7 @@ function syncEntryToNode(entry,app){
   node.title=entry.name;
   node.tag=entityTypeToNodeTag(entry.type);
   node.note=entry.note||'';
-  node.imageUrl=normalizeImageUrl(entry.imageUrl||'');
+  AdventureClues.replaceCover(node,normalizeImageUrl(entry.imageUrl||''));
   node.imageWidth=normalizeImageWidth(entry.imageWidth);
   node.entityId=entry.id;
   node.clueIds=entry.clueIds||[];
@@ -612,6 +566,7 @@ async function saveEntry(){
     note:document.getElementById('note').value,
     granDate:old?.granDate||duplicate?.granDate||'',
     sourceNodeId:old?.sourceNodeId||duplicate?.sourceNodeId||'',
+    clueIds:old?.clueIds||duplicate?.clueIds||[],
     created:old?.created||duplicate?.created||new Date().toLocaleDateString('zh-TW')
   };
   const idx=entries.findIndex(e=>e.id===data.id);
@@ -667,7 +622,7 @@ function render(){
   cards.innerHTML=list.map(e=>{
     const ts=TAG_STYLE[e.type]||{bg:'#f0f0f0',color:'#666'};
     return `<article class="card">
-      ${e.imageUrl?`<a class="card-img-link" style="width:${normalizeImageWidth(e.imageWidth)}%;margin-left:auto;margin-right:auto" href="${esc(openableImageUrl(e.imageUrl))}" target="_blank" rel="noopener"><img src="${esc(normalizeImageUrl(e.imageUrl))}" alt="${esc(e.name)}" data-image-source="${attrEsc(e.imageUrl)}" data-image-try="0" onerror="if(!retryImage(this,this.dataset.imageSource))this.closest('.card-img-link').classList.add('image-error')"><span>圖片無法顯示，點此開啟原圖</span></a>`:''}
+      ${e.imageUrl?`<a class="card-img-link" style="width:${normalizeImageWidth(e.imageWidth)}%;margin-left:auto;margin-right:auto" href="${esc(openableImageUrl(e.imageUrl))}" target="_blank" rel="noopener"><img loading="lazy" alt="${esc(e.name)}" data-image-source="${attrEsc(e.imageUrl)}"><span>圖片無法顯示，點此開啟原圖</span></a>`:''}
       <div class="card-body">
         <span class="tag" style="background:${ts.bg};color:${ts.color}">${esc(e.type)}</span>
         <div class="name">${esc(e.name)}</div>
@@ -680,8 +635,10 @@ function render(){
       </div>
     </article>`;
   }).join('');
+  cards.querySelectorAll('img[data-image-source]').forEach(img=>setImageWithFallback(img,img.dataset.imageSource,()=>img.closest('.card-img-link').classList.add('image-error')));
 }
 document.getElementById('image-url').addEventListener('input',updatePreview);
+AdventureFields.bind('image-url',()=>AdventureFields.entityTarget(document.getElementById('name').value,editingId));
 document.getElementById('type').addEventListener('change',toggleCustomType);
 async function init(){
   if(MOBILE_CLOUD_READER)document.body.classList.add('mobile-cloud-reader');

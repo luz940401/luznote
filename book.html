@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ebe7dc">
+  <title>冒險書</title>
+  <link rel="stylesheet" href="./book.css?v=book1">
+  <script defer src="./adventure-shared.js?v=book1"></script>
+  <script defer src="./book.js?v=book1"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+    <symbol id="right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+    <symbol id="list" viewBox="0 0 24 24"><path d="M3 5h1m4 0h13M3 12h1m4 0h13M3 19h1m4 0h13"/></symbol>
+    <symbol id="open-book" viewBox="0 0 24 24"><path d="M2 4q5-2 10 1 5-3 10-1v16q-5-2-10 1-5-3-10-1zM12 5v16"/></symbol>
+    <symbol id="fir" viewBox="0 0 20 52">
+      <path fill="currentColor" stroke="none" d="M10 0l5 17-3-2 6 15-5-3 7 17-9-5v13H9V39l-9 5 7-17-5 3 6-15-3 2Z"/>
+    </symbol>
+    <symbol id="landscape" viewBox="0 0 360 198">
+      <g stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round">
+        <path opacity=".5" d="M63 136a117 117 0 1 1 234 0M70 136a110 110 0 1 1 220 0"/>
+        <path d="m180 2 4 14 11 3-11 3-4 14-4-14-11-3 11-3Z" fill="currentColor"/>
+        <path d="M114 52v12m-6-6h12m121-4v8m-4-4h8m-20-20v6m-3-3h6M96 80h4m-2-2v4"/>
+        <circle cx="173" cy="88" r="28" stroke-width="1.5"/>
+        <circle cx="173" cy="88" r="32" stroke-dasharray="1 3"/>
+        <path opacity=".7" d="M146 80h28m-25-4h40m-37-4h23m4 0h21m-43-4h21m-13-4h16m2 13h12m-9 4h14M96 92h42m-26-4h19m97-20h21m-6 4h21"/>
+        <path fill="#244b48" d="m48 144 65-46 23 8 30-27 24 27 25-40 60 70 14-13 29 30"/>
+        <path d="m80 121 33-23 23 8 30-27 24 27 25-40 60 70m-89-35-35 37m22-52-6 16-8 4-5 12-21 9m-11-8 12-12m59-6 5 2 9-10-3 10 6-3 3 7 9-28-7-13m14 17 4 17 6 7 3-1 17 23-14-12-4-4-16-8-2 8-8-10m-2-4-9 19-7-1-15 15m26-23-5 11-5 3-8 10m34-25 4 15 10 8m-13-15 3 7m-11-7 6 12m-3-1 6 6m-22-9-10 11m-14-32-10 16-12 7m-24-17-27 15m28-13-11 10"/>
+        <path d="M29 151q38-30 83-16t65 8q20-8 40-6t56 6q35-33 61 5M40 157q18-18 73-13t52 11m148-4q-12-12-74-6t-53 14"/>
+        <path d="M14 161h142m57 0h133M45 166h139m36 0h95m-250 5h72m48 0h85m-176 5h75m23 0h53m-111 5h62m-44 5h36m-16 6h14"/>
+      </g>
+      <g>
+        <use href="#fir" x="36" y="94" width="25" height="66"/>
+        <use href="#fir" x="53" y="76" width="32" height="84"/>
+        <use href="#fir" x="79" y="109" width="19" height="51"/>
+        <use href="#fir" x="93" y="120" width="15" height="40"/>
+        <use href="#fir" x="25" y="130" width="11" height="30"/>
+        <use href="#fir" x="249" y="114" width="17" height="46"/>
+        <use href="#fir" x="260" y="95" width="25" height="65"/>
+        <use href="#fir" x="275" y="77" width="32" height="83"/>
+        <use href="#fir" x="302" y="104" width="21" height="56"/>
+        <use href="#fir" x="320" y="126" width="13" height="34"/>
+      </g>
+    </symbol>
+    <symbol id="letter" viewBox="0 0 480 270">
+      <defs>
+        <linearGradient id="parchment" x2=".2" y2="1">
+          <stop stop-color="#ffefca"/><stop offset="1" stop-color="#d7b27c"/>
+        </linearGradient>
+        <radialGradient id="wax"><stop stop-color="#c04c33"/><stop offset="1" stop-color="#771f18"/></radialGradient>
+      </defs>
+      <g transform="translate(240 132) rotate(-5)" stroke="#80583b" stroke-width="2" stroke-linejoin="round">
+        <rect x="-176" y="-93" width="364" height="208" rx="5" fill="#794f29" stroke="none" opacity=".2"/>
+        <rect x="-182" y="-104" width="364" height="208" rx="4" fill="url(#parchment)"/>
+        <path d="M-181 103 -16 -24Q0 -36 16 -24L181 103Z" fill="url(#parchment)"/>
+        <path d="M-181 -103 -14 27Q0 38 14 27L181 -103Z" fill="url(#parchment)"/>
+        <path d="M-155 -94H155L0 22ZM-152 -88H152" fill="none" stroke="#af885b" stroke-width="1"/>
+        <path d="M-182 12C-121 7 -47 16 0 12S123 6 182 12M-182 15Q-53 20 0 15T182 15" fill="none" stroke="#81382b"/>
+        <path d="M-16 33 -40 86 -19 75 -12 92 9 32M8 33 18 79 30 64 47 75 22 24" fill="#873123" stroke="#68271c"/>
+        <g transform="translate(0 13)" stroke="#611e18">
+          <path d="M-36 8Q-42 -6 -31 -17L-25 -30Q-16 -38 -6 -35Q1 -40 12 -33Q33 -34 34 -16Q43 -6 35 5Q39 22 23 30Q19 39 2 35Q-18 41 -26 27Q-40 24 -36 8" fill="url(#wax)"/>
+          <circle r="28" fill="none" stroke="#e78457"/><circle r="25" fill="none"/>
+          <g stroke="#efb981" stroke-width="1.8" stroke-linecap="round" fill="none">
+            <path d="M-18 7Q0 -16 18 7M-18 12Q0 -10 18 12M-17 15Q-8 11 0 15T17 15M0 -20V-8M-6 -14H6"/>
+          </g>
+        </g>
+      </g>
+    </symbol>
+    <symbol id="bridge" viewBox="0 0 480 270">
+      <defs>
+        <linearGradient id="mist" x2="0" y2="1"><stop stop-color="#afc7bc"/><stop offset="1" stop-color="#ffedca"/></linearGradient>
+        <clipPath id="vignette"><path d="M12 242V133Q47 15 240 15T468 133V242Z"/></clipPath>
+      </defs>
+      <g clip-path="url(#vignette)">
+        <path d="M0 0H480V270H0Z" fill="url(#mist)"/><circle cx="300" cy="78" r="42" fill="#f8e3ae"/>
+        <path fill="#83a89c" d="M0 144 105 48 168 123 234 67 334 140 398 80 488 147V262H0"/>
+        <path fill="#648b82" d="M0 83 74 121 120 93 237 158 365 106 407 112 480 60V250H0"/>
+        <path fill="#d5d8ba" d="M0 149Q87 141 170 161T336 155L480 140V270H0"/>
+        <g stroke="#fff0d4" stroke-linecap="round" fill="none" opacity=".82">
+          <path d="M160 111H285M199 115H354M173 117H261M309 119H379M31 93H134M75 96H150M12 98H105M125 170H242M256 173H336"/>
+        </g>
+        <g fill="#606f60" stroke="#334f48" stroke-width="3">
+          <path d="M42 190 85 150Q239 119 396 150L463 194V236H344C313 145 166 145 136 236H42Z"/>
+          <path d="M75 151Q240 113 408 151V161Q240 125 75 161Z" fill="#d9c19a"/>
+          <path d="M124 232C165 132 313 132 355 232" fill="none" stroke="#c2b18c" stroke-width="6"/>
+        </g>
+        <path d="M91 163H144M137 168H164M288 157H319M326 157H367M315 163H349M116 173H135M168 150H214M202 155H242M257 151H293M244 143V156M225 145V153M372 181H401M110 182H142M339 177H368" stroke="#c8c89d" fill="none"/>
+        <g color="#2c5048">
+          <use href="#fir" x="1" y="37" width="65" height="169"/><use href="#fir" x="36" y="87" width="45" height="117"/>
+          <use href="#fir" x="54" y="123" width="40" height="104"/><use href="#fir" x="398" y="81" width="48" height="125"/>
+          <use href="#fir" x="420" y="21" width="76" height="197"/><use href="#fir" x="374" y="116" width="32" height="96"/>
+        </g>
+        <path d="M0 178 120 192 165 233 239 251 317 227 388 197 480 170V270H0Z" fill="#325951"/>
+        <path d="M121 229Q211 217 236 231T377 217M188 238H312M221 225H282M214 218H245M105 222H158M316 229H403" fill="none" stroke="#ffdda1" stroke-width="2"/>
+        <path d="M167 65q7 -3 11 3q4 -7 12 -6m6 -10q6 -3 9 2q4 -5 10 -5" fill="none" stroke="#456861" stroke-width="2"/>
+      </g>
+      <path d="M12 242V133Q47 15 240 15T468 133V242Z" fill="none" stroke="#88673d" stroke-width="2"/>
+    </symbol>
+  </svg>
+
+  <main class="desk">
+    <header class="toolbar">
+      <a class="tool" href="./index.html" aria-label="返回冒險筆記"><svg><use href="#left"/></svg><span>冒險筆記</span></a>
+      <span id="source" role="status">正在準備書頁…</span>
+      <button class="tool" id="contents" disabled><svg><use href="#list"/></svg>目錄</button>
+      <button class="tool" id="layout" disabled><svg><use href="#open-book"/></svg><span>單頁</span></button>
+      <div class="font-tools">
+        <button class="tool" id="smaller" aria-label="縮小字級" disabled>A−</button>
+        <button class="tool" id="larger" aria-label="放大字級" disabled>A+</button>
+      </div>
+    </header>
+
+    <section id="binding" aria-label="冒險書">
+      <div id="spread">
+        <div class="loading">正在準備書頁…</div>
+      </div>
+      <div id="fold" aria-hidden="true"></div>
+      <div class="ribbon" aria-hidden="true"></div>
+    </section>
+
+    <nav class="turns" aria-label="書頁導覽">
+      <button id="previous" class="tool" disabled><svg><use href="#left"/></svg>上一頁</button>
+      <div class="page-ref">
+        <output id="position" aria-live="polite"></output>
+        <input type="range" id="progress" aria-label="跳到指定書頁" min="0" max="1" value="0" disabled>
+      </div>
+      <button id="next" class="tool" disabled>下一頁<svg><use href="#right"/></svg></button>
+    </nav>
+  </main>
+
+  <template id="cover">
+    <article class="cover">
+      <div class="emboss">
+        <div class="cover-art"><svg aria-hidden="true"><use href="#landscape"/></svg></div>
+        <h1></h1>
+        <p class="subtitle"></p>
+        <div class="filigree" aria-hidden="true">✦</div>
+        <p class="players"></p>
+        <div class="actions"></div>
+      </div>
+    </article>
+  </template>
+  <template id="paper">
+    <article class="paper">
+      <div class="running"><span></span></div>
+      <div class="flow"></div>
+      <footer></footer>
+    </article>
+  </template>
+  <dialog id="directory" aria-labelledby="directory-title">
+    <header><h2 id="directory-title">目錄</h2><button class="tool close" aria-label="關閉目錄"><svg><use href="#close"/></svg></button></header>
+    <div class="scroll"></div>
+  </dialog>
+  <dialog id="details" aria-labelledby="detail-title">
+    <header><h2 id="detail-title"></h2><button class="tool close" aria-label="關閉詞條"><svg><use href="#close"/></svg></button></header>
+    <div class="scroll"></div>
+  </dialog>
+  <dialog id="viewer" aria-labelledby="image-title">
+    <header><h2 id="image-title"></h2><button class="tool close" aria-label="關閉圖片"><svg><use href="#close"/></svg></button></header>
+    <div class="enlarged"></div>
+    <nav>
+      <button id="prev-art" class="tool" aria-label="上一張"><svg><use href="#left"/></svg></button>
+      <output id="image-ref"></output>
+      <button id="next-art" class="tool" aria-label="下一張"><svg><use href="#right"/></svg></button>
+    </nav>
+  </dialog>
+</body>
+</html>

@@ -282,14 +282,63 @@ body.mobile-cloud-reader .node-row{gap:0}
   .card-body{padding:11px 12px 14px}
   .mention-link{padding:1px 3px}
 }
+.book-open{display:inline-flex;align-items:center;justify-content:center;gap:6px;color:#fff7da;background:#25483d;border:1px solid #1a3b30;font-size:13px;text-decoration:none;border-radius:7px;padding:7px 11px;white-space:nowrap}
+.book-open:hover{background:#18362f}
+header .logo{white-space:nowrap}
+.header-actions{justify-content:flex-end}
+body.mobile-cloud-reader #book-config,body:not(.mobile-cloud-reader) #unlock-editor{display:none}
+#book-editor{margin:auto;border:1px solid #ded6c7;padding:0;background:#fffcf6;border-radius:15px;max-height:90dvh;width:min(520px,94vw);color:#38372e}
+#book-editor::backdrop{background:rgba(19,31,26,.57)}
+#book-settings{padding:23px;display:grid;gap:16px}
+#book-settings h2{font:600 22px 'Noto Serif TC',serif;color:#213e33}
+#book-settings p{font-size:13px;line-height:1.7;color:#736a5c}
+#book-settings label{font-size:13px;display:block}
+#book-settings input{margin-top:5px;font-size:15px;width:100%}
+#book-settings a{font-size:13px;color:#335c50}
+#book-settings #book-error{color:#9f3023}
+#book-error:empty{display:none}
+.binding-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.binding-info{display:grid;grid-template-columns:32% 1fr;align-items:center;gap:18px}
+.binding-preview{aspect-ratio:5/7;border-radius:3px 8px 8px 3px;background:#234337;color:#f2da97;position:relative;display:grid;place-items:center;box-shadow:inset 5px 0 3px #0003,1px 3px 8px #382e2122;overflow:hidden}
+.binding-preview img{position:absolute;width:100%;height:100%;object-fit:contain}
+.binding-preview span{max-width:95%;font:600 17px 'Noto Serif TC',serif;overflow-wrap:anywhere;text-align:center;padding:10px}
+.binding-text{display:grid;gap:10px;min-width:0}
+#book-buttons{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+@media(min-width:901px) and (max-width:1640px){header .logo em{display:none}header .hbtn{padding:6px 8px}header .header-actions{gap:4px}}
+@media(max-width:600px){.book-open{padding:7px 9px}.edit-form .form-group,.child-form .form-group{min-width:0}.edit-form textarea,.child-form textarea,#book-settings input{font-size:16px}#book-settings{padding:17px}.binding-info{gap:12px}}
+#phone-connection{display:none}
+@media(max-width:900px){#phone-connection{display:inline-block}}
+@media(max-width:375px){header .logo,.book-open svg{display:none}header .book-open{margin-right:auto}}
+@media(max-width:700px){
+  .card-head{flex-wrap:wrap;gap:6px;padding:10px}
+  .card-title{flex:1 0 calc(100% - 41px);order:-1;overflow-wrap:anywhere}
+  .card-head .chevron,.card-head .color-dot{order:-2}
+  .card-head .act{width:34px;height:34px;color:#675f56;font-size:16px}
+  .card-head .act.red{color:#9b5147}
+  .node-row{gap:0}
+  .children{padding-left:6px}
+  .children .children{padding-left:2px}
+  .children .children .conn,.children .drag-handle{display:none}
+  .form-row>.form-group{flex:1 1 100%!important;min-width:0!important}
+  .image-width-control input{min-width:0}
+  .tree .inp,.tree .sel,.tree .form-btns{max-width:100%;min-width:0}
+  .tree .form-btns,.tree .swatches{flex-wrap:wrap}
+  .note-gallery-grid .card-image{max-height:160px}
+  .note-gallery-controls button{width:42px;height:38px}
+}
 </style>
-<script src="./adventure-shared.js"></script>
+<script src="./adventure-shared.js?v=book1"></script>
+<link rel="stylesheet" href="./media-upload.css?v=book1">
+<link rel="stylesheet" href="./image-fields.css?v=book1">
+<script defer src="./media-upload.js?v=book1"></script>
+<script src="./image-fields.js?v=book1"></script>
 <link rel="stylesheet" href="./chapter-nav.css">
 </head>
 <body>
 
 <header>
   <div class="logo">冒險記錄 <em>DND 心智圖筆記</em></div>
+  <a class="book-open" href="./book.html" id="book-open"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20"/></svg>冒險書</a>
   <div class="sync-status no-url" id="sync-status" onclick="openUrlModal()" title="點擊設定雲端連結">
     <div class="sync-dot"></div>
     <span id="sync-text">未連結雲端</span>
@@ -299,12 +348,15 @@ body.mobile-cloud-reader .node-row{gap:0}
     <button class="hbtn accent" onclick="expandAll()">全開</button>
     <button class="hbtn accent" onclick="collapseAll()">全收</button>
     <div class="header-divider"></div>
-    <button class="hbtn" onclick="window.open('./entities.html?v=20260713-cloud-authority-fix','_blank')">詞條庫</button>
-    <button class="hbtn" onclick="window.open('./mindmap.html','_blank')">心智圖</button>
-    <a class="hbtn" style="text-decoration:none" href="./clues.html?v=20260907-3">線索收藏</a>
+    <button class="hbtn" onclick="window.open('./entities.html?v=book1','_blank')">詞條庫</button>
+    <button class="hbtn" onclick="window.open('./mindmap.html?v=book1','_blank')">心智圖</button>
+    <a class="hbtn" style="text-decoration:none" href="./clues.html?v=book1">線索收藏</a>
+    <button class="hbtn" id="book-config">書籍設定</button>
+    <button class="hbtn" id="unlock-editor">管理者編輯</button>
     <button class="hbtn" onclick="window.open('./timeline.html','_blank')">格蘭歷大綱</button>
-    <button class="hbtn" onclick="window.open('./slides.html','_blank')">精彩回顧</button>
+    <button class="hbtn" onclick="window.open('./slides.html?v=book1','_blank')">精彩回顧</button>
     <button class="hbtn" onclick="syncNow()">同步</button>
+    <button class="hbtn" id="phone-connection" onclick="openUrlModal()">筆記雲端設定</button>
     <button class="hbtn" onclick="openBackupModal()">版本</button>
     <button class="hbtn" onclick="exportData()">匯出</button>
     <button class="hbtn" onclick="document.getElementById('imp').click()">匯入</button>
@@ -514,18 +566,34 @@ body.mobile-cloud-reader .node-row{gap:0}
 </div>
 
 <!-- 設定雲端 URL Modal -->
+<dialog id="book-editor" aria-labelledby="book-editor-title">
+  <form id="book-settings">
+    <div class="binding-head">
+      <h2 id="book-editor-title">冒險書設定</h2>
+      <button class="hbtn" type="button" onclick="document.getElementById('book-editor').close()" aria-label="關閉">✕</button>
+    </div>
+    <p>每條主線是一章，子節點會列在章節目錄裡。插圖位置可在每則筆記的編輯畫面調整。</p>
+    <div class="binding-info">
+      <div class="binding-preview"><img id="book-cover-preview" alt="" hidden><span id="cover-state">冒險記錄</span></div>
+      <div class="binding-text">
+        <label>書名<input class="inp" id="book-title" maxlength="80" placeholder="冒險筆記"></label>
+        <label>副標題<input class="inp" id="book-subtitle" maxlength="140" placeholder="例如　北境遠征篇"></label>
+        <label>冒險者<input class="inp" id="book-players" maxlength="200" placeholder="團名或玩家姓名"></label>
+      </div>
+    </div>
+    <div>
+      <label>封面插圖（選填）<input class="inp" id="book-cover" placeholder="貼上 Google Drive 連結，或從下方選圖"></label>
+      <div id="book-buttons"><button class="hbtn" id="book-remove" type="button">移除封面圖</button></div>
+    </div>
+    <p id="book-error" role="alert"></p>
+    <div class="binding-head"><a href="./book.html?local=1" target="_blank" rel="noopener">預覽已儲存的版本 ↗</a><button class="btn pri">儲存冒險書設定</button></div>
+  </form>
+</dialog>
+
 <div class="modal-bg" id="url-modal">
   <div class="modal">
     <h3>☁️ 設定 Google Sheets 雲端</h3>
-    <p>請先完成以下步驟：</p>
-    <ol>
-      <li>開啟 <strong>Google Apps Script</strong>（script.google.com）</li>
-      <li>建立新專案，貼上 <code>google-apps-script/Code.gs.example</code> 的內容</li>
-      <li>點選上方「部署 &gt; 新增部署」</li>
-      <li>類型選「<strong>網頁應用程式</strong>」</li>
-      <li>執行身分：「<strong>我</strong>」，存取權：「<strong>所有人</strong>」</li>
-      <li>複製部署後的 <strong>Web 應用程式網址</strong>，貼到下方</li>
-    </ol>
+    <p>請貼上原本用來同步筆記的 Google Apps Script 網址。圖片服務另在「上傳設定」連線，兩個網址請分開設定。</p>
     <div class="url-input-wrap">
       <label style="font-size:11px;color:#aaa;font-weight:500;letter-spacing:.06em">Web 應用程式網址</label>
       <input type="url" id="gs-url-inp" placeholder="https://script.google.com/macros/s/...">
@@ -596,12 +664,13 @@ const GS_URL_KEY = 'adventure-notes-gs-url';
 const LEGACY_GS_URL_KEY = 'dnd-gs-url';
 
 let nodes={},rootIds=[],nextId=1,editingId=null,addingChildOf=null,entities=[],slides=[],clues=[];
+let book={};
 let selectedEntityText='';
 let selectedEntitySourceText='';
 let activeEntityKey='';
 let dataUpdatedAt='';
 let typeFilter='',statusFilter='';
-const MOBILE_CLOUD_READER=window.matchMedia('(pointer: coarse)').matches&&window.matchMedia('(max-width: 900px)').matches;
+let MOBILE_CLOUD_READER=window.matchMedia('(pointer: coarse)').matches&&window.matchMedia('(max-width: 900px)').matches;
 
 // ─────────────────────────────────────────────
 //  雲端同步（Google Apps Script）
@@ -619,69 +688,9 @@ function touchData(){
 function markDirty(){localStorage.setItem(DIRTY_KEY,'1');}
 function clearDirty(){localStorage.removeItem(DIRTY_KEY);}
 function hasUnsyncedChanges(){return localStorage.getItem(DIRTY_KEY)==='1';}
-function extractDriveFileId(url){
-  const raw=(url||'').trim();
-  if(!raw)return '';
-  const patterns=[
-    /lh3\.googleusercontent\.com\/d\/([^/=?#]+)/,
-    /drive\.google\.com\/file\/d\/([^/?#]+)/,
-    /drive\.google\.com\/open\?id=([^&#]+)/,
-    /drive\.google\.com\/uc\?id=([^&#]+)/,
-    /[?&]id=([^&#]+)/
-  ];
-  for(const p of patterns){
-    const m=raw.match(p);
-    if(m&&m[1])return decodeURIComponent(m[1]);
-  }
-  return '';
-}
-function normalizeImageUrl(url){
-  return imageUrlCandidates(url)[0]||'';
-}
-function driveResourceKey(url){
-  try{return new URL(String(url||'').trim()).searchParams.get('resourcekey')||'';}catch{return '';}
-}
-function imageUrlCandidates(url){
-  const raw=(url||'').trim();
-  if(!raw)return [];
-  const id=extractDriveFileId(raw);
-  const urls=[];
-  if(id){
-    const enc=encodeURIComponent(id);
-    const resource=driveResourceKey(raw);
-    const suffix=resource?`&resourcekey=${encodeURIComponent(resource)}`:'';
-    urls.push(`https://drive.google.com/thumbnail?id=${enc}&sz=w1200${suffix}`);
-    urls.push(`https://lh3.googleusercontent.com/d/${enc}=w1200${resource?'?resourcekey='+encodeURIComponent(resource):''}`);
-    urls.push(`https://drive.google.com/uc?export=view&id=${enc}${suffix}`);
-    urls.push(`https://drive.usercontent.google.com/download?id=${enc}&export=view${suffix}`);
-    urls.push(`https://drive.google.com/uc?export=download&id=${enc}${suffix}`);
-  }
-  urls.push(raw);
-  return [...new Set(urls)];
-}
-function setImageWithFallback(img,url,onFail){
-  const urls=imageUrlCandidates(url);
-  if(!img||!urls.length){onFail&&onFail();return;}
-  let index=0;
-  img.onerror=()=>{
-    index++;
-    if(index<urls.length){
-      img.src=urls[index];
-      return;
-    }
-    img.onerror=null;
-    onFail&&onFail();
-  };
-  img.referrerPolicy='no-referrer';
-  img.decoding='async';
-  img.src=urls[index];
-}
-function openableImageUrl(url){
-  const raw=(url||'').trim();
-  const id=extractDriveFileId(raw);
-  const resource=driveResourceKey(raw);
-  return id?`https://drive.google.com/file/d/${encodeURIComponent(id)}/view?usp=sharing${resource?'&resourcekey='+encodeURIComponent(resource):''}`:raw;
-}
+function normalizeImageUrl(url){return AdventureClues.safeUrl(url);}
+function setImageWithFallback(img,url,onFail){AdventureClues.showImage(img,url,onFail);}
+function openableImageUrl(url){return AdventureClues.original(url);}
 function openImage(url){
   const target=openableImageUrl(url);
   if(target)window.open(target,'_blank','noopener');
@@ -757,6 +766,7 @@ async function cloudLoad(options={}) {
         ? normalizeEntities(d.entities)
         : mergeEntityLists(d.entities, loadStoredEntities());
       slides = d.slides; clues = d.clues;
+      book=d.book;
       const recoveredImages=imageFallbacks?restoreMissingImageUrls(imageFallbacks):0;
       dataUpdatedAt = cloudUpdatedAt || nowIso();
       saveEntities();
@@ -779,7 +789,7 @@ async function cloudLoad(options={}) {
     } else if (json.ok && !json.data) {
       if(options.authoritative){
         // 手機雲端唯讀：雲端確實為空時清掉手機舊快取，避免顯示不同內容。
-        nodes={};rootIds=[];nextId=1;entities=[];slides=[];clues=[];
+        nodes={};rootIds=[];nextId=1;entities=[];slides=[];clues=[];book={};
         dataUpdatedAt=json.updatedAt||nowIso();
         saveEntities();
         clearDirty();
@@ -788,7 +798,7 @@ async function cloudLoad(options={}) {
       }
       const recoveredImages=restoreMissingImageUrls(collectImageFallbacks());
       if(recoveredImages){touchData();localSave();}
-      const hasLocalContent=Object.keys(nodes).length>0||rootIds.length>0||entities.length>0;
+      const hasLocalContent=Object.keys(nodes).length>0||rootIds.length>0||entities.length>0||!!book.updatedAt;
       if(hasLocalContent){
         setSyncStatus('saving',recoveredImages
           ? `已找回 ${recoveredImages} 個圖片網址，正在建立雲端資料…`
@@ -893,7 +903,7 @@ async function saveGsUrl() {
   localStorage.setItem(GS_URL_KEY, gsUrl);
   document.getElementById('url-modal').classList.remove('open');
   if(MOBILE_CLOUD_READER){
-    clearDirty();
+    if(hasUnsyncedChanges()){setSyncStatus('err','本機有未同步編輯，請先登入管理者');return;}
     const loaded=await cloudLoad({promptConflict:false,authoritative:true});
     if(loaded){localSave();render();}
   }else if(hasUnsyncedChanges()){
@@ -902,10 +912,7 @@ async function saveGsUrl() {
   }else{
     const loaded = await cloudLoad({promptConflict:false});
     if (loaded) { localSave(); render(); }
-    else {
-      // 雲端空的，把本地資料推上去
-      scheduleCloudSave();
-    }
+    // cloudLoad already schedules the first save on a confirmed empty response.
   }
 }
 
@@ -921,7 +928,7 @@ function clearGsUrl() {
 async function syncNow(){
   if(!gsUrl){openUrlModal();return;}
   if(MOBILE_CLOUD_READER){
-    clearDirty();
+    if(hasUnsyncedChanges()){setSyncStatus('err','本機有未同步編輯，請先登入管理者');return;}
     const loaded=await cloudLoad({promptConflict:false,authoritative:true});
     if(loaded){localSave();render();}
   }else if(hasUnsyncedChanges()){
@@ -966,6 +973,7 @@ function load(){
     if(d){
       const p=JSON.parse(d);
       nodes=p.nodes||{};rootIds=p.rootIds||[];nextId=p.nextId||1;entities=mergeEntityLists(p.entities, loadStoredEntities());slides=Array.isArray(p.slides)?p.slides:[];clues=Array.isArray(p.clues)?p.clues:[];
+      book=p.book||{};
       dataUpdatedAt=p.updatedAt||localStorage.getItem(APP_KEY+'-updatedAt')||nowIso();
       Object.values(nodes).forEach(n=>{
         normalizeNode(n);
@@ -988,6 +996,7 @@ function normalizeEntityLabels(value){
 function normalizeEntities(list){
   return (Array.isArray(list)?list:[]).map(e=>({
     id:e.id||entityUid(),
+    sourceNodeId:e.sourceNodeId||'',
     name:cleanEntityName(e.name||e.title)||'未命名詞條',
     type:e.type||'角色',
     labels:normalizeEntityLabels(e.labels||e.tags),
@@ -1046,8 +1055,9 @@ function normalizeNode(n){
   // Keep the original Drive share URL (including resourcekey). Preview URLs are
   // generated only when the image is rendered; stripping the key breaks mobile.
   n.imageUrls=[...new Set((Array.isArray(n.imageUrls)?n.imageUrls:(n.imageUrl?[n.imageUrl]:[])).map(v=>String(v||'').trim()).filter(Boolean))];
-  if(n.imageUrls.length)n.imageUrl=n.imageUrls[0];
+  n.imageUrl=n.imageUrls[0]||'';
   n.imageMode=n.imageMode==='grid'?'grid':'pages';
+  if(!['before','after','wrap','page','spread'].includes(n.imagePlacement))n.imagePlacement='before';
   n.imageWidth=normalizeImageWidth(n.imageWidth);
   if(!n.status)n.status='進行中';
   if(!n.created)n.created=new Date().toLocaleDateString('zh-TW');
@@ -1198,7 +1208,7 @@ function openAllNotesForInitialView(){
 
 function currentData(){
   entities=mergeEntityLists(loadStoredEntities(),entities);
-  return AdventureClues.preserve({appVersion:APP_VERSION,nodes,rootIds,nextId,entities,slides,clues,updatedAt:dataUpdatedAt||nowIso()});
+  return AdventureClues.preserve({appVersion:APP_VERSION,nodes,rootIds,nextId,entities,slides,clues,book,updatedAt:dataUpdatedAt||nowIso()});
 }
 function validateData(d){
   if(!d || typeof d!=='object')throw new Error('資料不是有效的 JSON 物件');
@@ -1213,6 +1223,7 @@ function validateData(d){
     entities:normalizeEntities(d.entities||[]),
     slides:Array.isArray(d.slides)?d.slides:[],
     clues:Array.isArray(d.clues)?d.clues:[],
+    book:d.book&&typeof d.book==='object'?d.book:{},
     updatedAt:d.updatedAt||''
   };
   Object.values(out.nodes).forEach(n=>normalizeNode(n));
@@ -1249,6 +1260,7 @@ function importData(e){
       const d=validateData(JSON.parse(ev.target.result));
       makeBackup('匯入前自動備份');
       nodes=d.nodes;rootIds=d.rootIds;nextId=d.nextId;entities=d.entities;slides=d.slides;clues=d.clues;
+      book={...d.book,updatedAt:nowIso()};
       dataUpdatedAt=d.updatedAt||nowIso();
       saveEntities();
       ensureDataIntegrity();
@@ -1303,6 +1315,7 @@ function restoreBackup(key){
     const d=validateData(raw.data||raw);
     makeBackup('還原前自動備份');
     nodes=d.nodes;rootIds=d.rootIds;nextId=d.nextId;entities=d.entities;slides=d.slides;clues=d.clues;
+    book={...d.book,updatedAt:nowIso()};
     dataUpdatedAt=d.updatedAt||nowIso();
     ensureDataIntegrity();
     save();
@@ -1670,29 +1683,28 @@ function renderEntityClues(ids=[]){
     const body=document.createElement('div');body.className='entity-clue-body';const title=document.createElement('strong');title.textContent=c.title||'未命名線索';body.appendChild(title);
     if(pages.length>1){const count=document.createElement('span');count.className='entity-clue-count';count.textContent=`${pages.length} 張圖片`;body.appendChild(count);}
     const note=document.createElement('div');note.className='entity-clue-note';note.textContent=c.note||'尚未填寫說明。';body.appendChild(note);
-    const link=document.createElement('a');link.href=`./clues.html?v=20260907-3#clue=${encodeURIComponent(c.id)}`;link.target='_blank';link.rel='noopener';link.textContent='開啟線索收藏 ↗';link.className='entity-clue-link';body.appendChild(link);card.appendChild(body);wrap.appendChild(card);
+    const link=document.createElement('a');link.href=`./clues.html?v=book1#clue=${encodeURIComponent(c.id)}`;link.target='_blank';link.rel='noopener';link.textContent='開啟線索收藏 ↗';link.className='entity-clue-link';body.appendChild(link);card.appendChild(body);wrap.appendChild(card);
   });
 }
 function entityNameKey(value){
   return cleanEntityName(value).normalize('NFKC').toLocaleLowerCase();
 }
 function collectImageFallbacks(){
-  const found={nodeById:{},nodeByTitle:{},entityById:{},entityByName:{}};
-  const remember=(bucket,key,url)=>{
-    const clean=(url||'').toString().trim();
-    const generated=/^(?:https:\/\/(?:lh3\.googleusercontent\.com|drive\.google\.com\/(?:thumbnail|uc\?)))/i.test(clean);
-    if(key&&clean&&(!bucket[key]||(!generated&&/^(?:https:\/\/lh3\.googleusercontent\.com|https:\/\/drive\.google\.com\/thumbnail)/i.test(bucket[key]))))bucket[key]=clean;
-  };
+  // Match the actual Drive file, never a recycled title or node ID.
+  const found=new Map();
+  function remember(url){
+    const info=AdventureClues.media(url);
+    if(!info||(!info.resource&&!info.previewId))return;
+    const saved=found.get(info.id);
+    if(!saved||(!saved.previewId&&info.previewId))found.set(info.id,{...info,fragment:new URL(url).hash});
+  }
   const addData=data=>{
     if(!data||typeof data!=='object')return;
-    Object.values(data.nodes||{}).forEach(n=>{
-      remember(found.nodeById,n.id,n.imageUrl);
-      remember(found.nodeByTitle,entityNameKey(n.title),n.imageUrl);
-    });
-    (Array.isArray(data.entities)?data.entities:[]).forEach(e=>{
-      remember(found.entityById,e.id,e.imageUrl);
-      remember(found.entityByName,entityNameKey(e.name||e.title),e.imageUrl);
-    });
+    for(const node of Object.values(data.nodes||{})){
+      remember(node.imageUrl);
+      if(Array.isArray(node.imageUrls))node.imageUrls.forEach(remember);
+    }
+    if(Array.isArray(data.entities))data.entities.forEach(e=>remember(e.imageUrl));
   };
   // 目前記憶體與獨立詞條快取優先，接著由新到舊檢查自動備份。
   addData({nodes,entities});
@@ -1708,23 +1720,28 @@ function collectImageFallbacks(){
 }
 function restoreMissingImageUrls(found){
   let recovered=0;
+  function restore(url){
+    const current=AdventureClues.media(url);
+    if(!current||current.previewId)return url;
+    const saved=found.get(current.id);
+    if(!saved)return url;
+    if(saved.previewId||(!current.resource&&saved.resource)){
+      recovered++;
+      return saved.previewId?(current.resource?current.view:saved.view)+saved.fragment:saved.view;
+    }
+    return url;
+  }
   Object.values(nodes).forEach(n=>{
-    const generated=n.imageUrl&&/^(?:https:\/\/(?:lh3\.googleusercontent\.com|drive\.google\.com\/(?:thumbnail|uc\?)))/i.test(n.imageUrl);
-    if(n.imageUrl&&!generated)return;
-    const fallback=found.nodeById[n.id]||found.nodeByTitle[entityNameKey(n.title)];
-    if(fallback&&(!n.imageUrl||!generated||!/^https:\/\/(?:lh3\.googleusercontent\.com|drive\.google\.com\/thumbnail)/i.test(fallback))){n.imageUrl=fallback;n.imageUrls=[fallback];recovered++;}
+    n.imageUrls=(n.imageUrls||[]).map(restore);
+    n.imageUrl=n.imageUrls[0]||'';
   });
-  entities.forEach(e=>{
-    if(e.imageUrl)return;
-    const fallback=found.entityById[e.id]||found.entityByName[entityNameKey(e.name)];
-    if(fallback){e.imageUrl=normalizeImageUrl(fallback);recovered++;}
-  });
+  entities.forEach(e=>{e.imageUrl=restore(e.imageUrl);});
   return recovered;
 }
-function buildImageBlock(imageUrl,title,imageWidth){
+function buildImageBlock(imageUrl,title,imageWidth,imageMode){
   const urls=[...new Set((Array.isArray(imageUrl)?imageUrl:[imageUrl]).map(normalizeImageUrl).filter(Boolean))];
   if(!urls.length)return null;
-  const mode=arguments[3]==='grid'?'grid':'pages';
+  const mode=imageMode==='grid'?'grid':'pages';
   const wrap=document.createElement('div');
   wrap.className='card-image-wrap';
   const gallery=document.createElement('div');gallery.className=mode==='grid'?'note-gallery-grid':'note-gallery-pages';wrap.appendChild(gallery);
@@ -1738,7 +1755,7 @@ function buildImageBlock(imageUrl,title,imageWidth){
       img.onload=()=>{if(img.naturalWidth&&img.naturalHeight)link.style.width=`min(${normalizeImageWidth(imageWidth)}%, var(--note-image-width), ${img.naturalWidth}px, calc(var(--note-image-height) * ${img.naturalWidth/img.naturalHeight}))`;};
       setImageWithFallback(img,url,()=>{link.classList.add('image-link-error');const msg=document.createElement('span');msg.className='image-page-fallback';msg.textContent='圖片無法預覽，點此開啟';link.appendChild(msg);});link.appendChild(img);gallery.appendChild(link);
     });
-    if(mode==='pages'&&urls.length>1){const controls=document.createElement('div');controls.className='note-gallery-controls';const prev=document.createElement('button');prev.textContent='←';prev.title='上一頁';prev.disabled=!wrap._page;prev.onclick=e=>{e.preventDefault();wrap._page=Math.max(0,(wrap._page||0)-1);render();};const label=document.createElement('span');label.className='note-gallery-page';label.textContent=`第 ${(wrap._page||0)+1} / ${urls.length} 頁`;const next=document.createElement('button');next.textContent='→';next.title='下一頁';next.disabled=(wrap._page||0)>=urls.length-1;next.onclick=e=>{e.preventDefault();wrap._page=Math.min(urls.length-1,(wrap._page||0)+1);render();};controls.append(prev,label,next);wrap.appendChild(controls);}
+    if(mode==='pages'&&urls.length>1){const controls=document.createElement('div');controls.className='note-gallery-controls';const prev=document.createElement('button');prev.textContent='←';prev.title='上一頁';prev.disabled=!wrap._page;prev.onclick=e=>{e.preventDefault();wrap._page=Math.max(0,(wrap._page||0)-1);render();};const label=document.createElement('span');label.className='note-gallery-page';label.textContent=`第 ${(wrap._page||0)+1} / ${urls.length} 頁`;const next=document.createElement('button');next.textContent='→';next.title='下一頁';next.disabled=(wrap._page||0)>=urls.length-1;next.onclick=e=>{e.preventDefault();wrap._page=Math.min(urls.length-1,(wrap._page||0)+1);render();};controls.append(prev,label,next);gallery.appendChild(controls);}
     if(mode==='grid'&&urls.length>1){const label=document.createElement('div');label.className='note-gallery-urls';label.textContent=`共 ${urls.length} 張圖片`;wrap.appendChild(label);}
   };render();return wrap;
 }
@@ -1754,7 +1771,7 @@ function renderNoteImageViewer(){
   const img=document.getElementById('note-lightbox-image'),error=document.getElementById('note-lightbox-error'),drive=document.getElementById('note-lightbox-drive');
   document.getElementById('note-lightbox-title').textContent=noteViewerTitle;document.getElementById('note-lightbox-page').textContent=`第 ${noteViewerIndex+1} / ${noteViewerUrls.length} 頁`;
   img.style.display='';error.style.display='none';img.alt=noteViewerTitle;drive.href=openableImageUrl(url);
-  setImageWithFallback(img,url,()=>{img.style.display='none';error.style.display='inline';});
+  AdventureClues.showImage(img,url,()=>{img.style.display='none';error.style.display='inline';},{large:true});
   document.getElementById('note-lightbox-prev').disabled=noteViewerIndex===0;document.getElementById('note-lightbox-next').disabled=noteViewerIndex===noteViewerUrls.length-1;
 }
 function setupNoteLightbox(){
@@ -1883,7 +1900,8 @@ function saveEntityModalEdit(){
     n.tag=entityTypeToNodeTag(type);
     n.granDate=extractGranDateFromNote(note)||normalizeGranDate(item.granDate);
     n.note=syncGranDateToNote(note,n.granDate);
-    n.imageUrl=imageUrl;
+    AdventureClues.replaceCover(n,imageUrl);
+    n.clueIds=clueIds;
     n.imageWidth=imageWidth;
     touchNode(n);
     syncNodeToEntity(n); const linked=entities.find(e=>e.id===n.entityId); if(linked)linked.clueIds=clueIds;
@@ -2131,6 +2149,79 @@ async function saveQuickEntitiesFromSelection(){
   alert(`已處理 ${names.length} 個詞條：新增 ${created}、更新 ${updated}\n${names.join('、')}${suffix}`);
 }
 
+function initBookSettings(){
+  const get=id=>document.getElementById(id);
+  const cover=get('book-cover'), title=get('book-title'), dialog=get('book-editor');
+  const img=get('book-cover-preview'), state=get('cover-state');
+  function preview(){
+    const url=cover.value.trim();
+    get('book-remove').hidden=!url;
+    state.textContent=title.value.trim()||'冒險筆記';
+    state.hidden=!!url;
+    img.hidden=!url;
+    if(url)AdventureClues.showImage(img,url,()=>{
+      state.hidden=false;
+      state.textContent=cover.value.trim()?'無法預覽':title.value.trim()||'冒險筆記';
+    });
+  }
+  get('book-config').onclick=()=>{
+    const current=currentData().book;
+    title.value=current.title||'';
+    get('book-subtitle').value=current.subtitle||'';
+    get('book-players').value=current.players||'';
+    cover.value=current.coverUrl||'';
+    get('book-error').textContent='';
+    preview();dialog.showModal();
+  };
+  AdventureFields.bind('book-cover',()=>({category:'cover',groupId:'book',groupName:'冒險書封面',title:title.value.trim()||'冒險筆記'}));
+  get('book-buttons').prepend(dialog.querySelector('.adv-field-actions'));
+  get('book-remove').onclick=()=>{cover.value='';preview();};
+  title.oninput=()=>{if(!cover.value)preview();};
+  cover.oninput=preview;
+  get('book-settings').onsubmit=e=>{
+    e.preventDefault();
+    if(MOBILE_CLOUD_READER)return;
+    const url=cover.value.trim();
+    if(url&&!/^https?:\/\//i.test(url)){
+      get('book-error').textContent='請貼上可分享的圖片網址，或選擇上傳圖片。';return;
+    }
+    makeBackup('修改冒險書設定前自動備份');
+    book={title:title.value.trim(),subtitle:get('book-subtitle').value.trim(),players:get('book-players').value.trim(),coverUrl:url,updatedAt:nowIso()};
+    save();dialog.close();
+  };
+  get('unlock-editor').onclick=()=>AdventureUpload.authorize(async ()=>{
+    if(gsUrl && !hasUnsyncedChanges()){
+      if(!await cloudLoad({promptConflict:false,authoritative:true})){
+        alert('無法取得最新筆記，請確認筆記雲端連線後再試。');return;
+      }
+      localSave();
+    }
+    MOBILE_CLOUD_READER=false;
+    document.body.classList.remove('mobile-cloud-reader');
+    document.querySelectorAll('#header-actions button').forEach(b=>b.style.removeProperty('display'));
+    get('header-actions').classList.remove('open');
+    get('header-menu-btn').textContent='☰';
+    render();
+    if(hasUnsyncedChanges())setSyncStatus('err','有未同步的本機變更');
+  });
+  AdventureFields.bind('entity-edit-img',()=>AdventureFields.entityTarget(get('entity-edit-name').value,activeEntityKey));
+  AdventureFields.bind('qe-img',()=>AdventureFields.entityTarget(get('qe-name').value));
+}
+function bindNoteImages(prefix,id){
+  const child=prefix==='cf';
+  const mode=document.getElementById(prefix+'-img-mode-'+id);
+  if(!mode||mode.dataset.bookBound)return;
+  mode.dataset.bookBound='1';
+  AdventureFields.bind(prefix+'-img-'+id,()=>AdventureFields.noteTarget(nodes,id,document.getElementById(prefix+'-t-'+id).value,child),{strip:true});
+  const select=document.createElement('select');
+  select.id=prefix+'-placement-'+id;
+  select.className='sel';
+  for(const [value,name] of [['before','文前插圖'],['after','文後插圖'],['wrap','文字繞圖'],['page','獨立一頁'],['spread','跨頁大圖']])select.add(new Option(name,value));
+  select.value=(!child&&nodes[id]?.imagePlacement)||'before';
+  const group=document.createElement('label');group.className='form-group';
+  const label=document.createElement('span');label.className='form-label';label.textContent='冒險書插圖位置';
+  group.append(label,select);mode.parentElement.after(group);
+}
 function buildEditForm(n){
   const ef=document.createElement('div');ef.className='edit-form';ef.onclick=e=>e.stopPropagation();
   const swId='ef-sw-'+n.id;
@@ -2155,6 +2246,7 @@ function buildEditForm(n){
     function rb(i){ci=i;buildSw(swId,i,rb);}
     buildSw(swId,ci,rb);
     const sv=document.getElementById('ef-sv-'+n.id);
+    bindNoteImages('ef',n.id);
     const granInput=document.getElementById('ef-gran-'+n.id);
     const noteInput=document.getElementById('ef-n-'+n.id);
     if(granInput&&noteInput){
@@ -2170,6 +2262,7 @@ function buildEditForm(n){
       n.imageUrls=[...new Set(document.getElementById('ef-img-'+n.id).value.split(/\r?\n/).map(v=>v.trim()).filter(Boolean))];
       n.imageUrl=n.imageUrls[0]||'';
       n.imageMode=document.getElementById('ef-img-mode-'+n.id).value;
+      n.imagePlacement=document.getElementById('ef-placement-'+n.id).value;
       n.imageWidth=normalizeImageWidth(document.getElementById('ef-img-width-'+n.id).value);
       n.ci=ci;touchNode(n);
       if(shouldSyncNodeToEntity(n))syncNodeToEntity(n);
@@ -2204,6 +2297,7 @@ function buildChildForm(pid){
     function rb(i){ci=i;buildSw(swId,i,rb);}
     buildSw(swId,ci,rb);
     const ab=document.getElementById('cf-add-'+pid);
+    bindNoteImages('cf',pid);
     const tplSel=document.getElementById('cf-template-'+pid);
     const granInput=document.getElementById('cf-gran-'+pid);
     const noteInput=document.getElementById('cf-n-'+pid);
@@ -2229,6 +2323,8 @@ function buildChildForm(pid){
       const imageUrls=document.getElementById('cf-img-'+pid).value.split(/\r?\n/).map(normalizeImageUrl).filter(Boolean);
       const nid=mk(t,note,tag,pid,ci,imageUrls[0]||'',status,granDate,imageUrls,document.getElementById('cf-img-mode-'+pid).value);
       nodes[nid].imageWidth=normalizeImageWidth(document.getElementById('cf-img-width-'+pid).value);
+      nodes[nid].imagePlacement=document.getElementById('cf-placement-'+pid).value;
+      if(imageUrls.length)nodes[nid].open=true;
       nodes[pid].children.push(nid);nodes[pid].expanded=true;
       addingChildOf=null;save();render();
     };
@@ -2543,6 +2639,18 @@ function moveNode(id, targetId, mode) {
 // ─────────────────────────────────────────────
 async function init() {
   setupNoteLightbox();
+  initBookSettings();
+  document.getElementById('book-open').addEventListener('click',async e=>{
+    if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||!gsUrl||MOBILE_CLOUD_READER||!hasUnsyncedChanges())return;
+    e.preventDefault();
+    const link=e.currentTarget;
+    if(link.getAttribute('aria-busy')==='true')return;
+    link.setAttribute('aria-busy','true');
+    const ok=await doCloudSave();
+    link.removeAttribute('aria-busy');
+    if(ok&&!hasUnsyncedChanges())location.assign('./book.html');
+    else if(confirm('尚未完成雲端同步，是否先閱讀本機版本？'))location.assign('./book.html?local=1');
+  });
   document.getElementById('qe-type').addEventListener('change',toggleQuickCustomType);
   enableMobileCloudReader();
   load(); // 先讀本地快取，立刻顯示
@@ -2553,9 +2661,9 @@ async function init() {
 
   if (gsUrl) {
     setSyncStatus('saving', '連接雲端…');
-    if(MOBILE_CLOUD_READER){
-      // 手機以雲端為唯一來源，不採用或回傳手機上的舊快取。
-      clearDirty();
+    if(MOBILE_CLOUD_READER && hasUnsyncedChanges()){
+      setSyncStatus('err','本機有未同步編輯，請先登入管理者');
+    }else if(MOBILE_CLOUD_READER){
       const loaded=await cloudLoad({promptConflict:false,authoritative:true});
       if(loaded){openAllNotesForInitialView();localSave();render();}
     }else if(hasUnsyncedChanges()){
@@ -2572,7 +2680,6 @@ async function init() {
     }
   } else {
     setSyncStatus('no-url', MOBILE_CLOUD_READER?'手機閱讀模式：請設定雲端':'未連結雲端');
-    if(MOBILE_CLOUD_READER)setTimeout(openUrlModal,100);
   }
   setTimeout(focusNodeFromHash,80);
 }

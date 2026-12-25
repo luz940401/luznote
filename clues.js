@@ -47,7 +47,13 @@
   function open(id){$(id)._opener=document.activeElement;$(id).showModal();}
   document.querySelectorAll('[data-close]').forEach(button=>button.onclick=()=>$(button.dataset.close).close());
   document.querySelectorAll('dialog').forEach(dialog=>dialog.addEventListener('close',()=>{if(dialog._opener?.isConnected)dialog._opener.focus();}));
+  let pendingId='';
+  AdventureFields.bind('image-input',()=>{
+    const title=$('title-input').value.trim()||'未命名線索';
+    return {category:'clues',groupId:pendingId,groupName:title,title};
+  });
   function editor(id=''){
+    pendingId=id||'clue-'+crypto.randomUUID();
     editId=id;const c=live().find(item=>item.id===id)||{};
     $('editor-title').textContent=id?'編輯線索':'加入線索';$('title-input').value=c.title||'';$('kind-input').value=c.kind||'信件';
     chapters($('chapter-input'),'未指定章節');
@@ -71,7 +77,7 @@
   }
   function loadPageImage(id,url,title,errorId){
     // A new element isolates pending load/error events from the previous page.
-    const img=document.createElement('img');img.id=id;img.alt=title;$(id).replaceWith(img);store.image(img,url,$(errorId));
+    const img=document.createElement('img');img.id=id;img.alt=title;$(id).replaceWith(img);store.image(img,url,$(errorId),{large:id==='full-image'});
   }
   function showPage(index){
     const c=live().find(item=>item.id===activeId);if(!c)return;
@@ -157,7 +163,7 @@
     const invalid=pages.findIndex(url=>!store.media(url));
     if(invalid!==-1){$('form-error').textContent='第 '+(invalid+1)+' 行不是有效的 Google Drive 圖片分享連結，請修正後再儲存。';return;}
     const old=live().find(c=>c.id===editId),now=new Date().toISOString(),chapterId=$('chapter-input').value;
-    const record={id:old?.id||'clue-'+crypto.randomUUID(),title,kind:$('kind-input').value,images:pages,imageUrl:pages[0]||'',chapterId,chapterTitle:app.nodes?.[chapterId]?.title||old?.chapterTitle||'',location:$('location-input').value.trim(),note:$('note-input').value,createdAt:old?.createdAt||now,updatedAt:now};
+    const record={id:old?.id||pendingId,title,kind:$('kind-input').value,images:pages,imageUrl:pages[0]||'',chapterId,chapterTitle:app.nodes?.[chapterId]?.title||old?.chapterTitle||'',location:$('location-input').value.trim(),note:$('note-input').value,createdAt:old?.createdAt||now,updatedAt:now};
     try{const synced=await saveRecord(record);$('editor').close();toast(synced?'線索已儲存並同步':'線索已儲存在本機；請查看同步狀態。');}catch(error){$('form-error').textContent=error.message;}
   };
   async function removeClue(id){

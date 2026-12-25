@@ -76,7 +76,11 @@ textarea.inp{min-height:110px;resize:vertical;line-height:1.7}
   .modal-note{font-size:16px;line-height:1.85}
 }
 </style>
-<script src="./adventure-shared.js"></script>
+<script src="./adventure-shared.js?v=book1"></script>
+<link rel="stylesheet" href="./media-upload.css?v=book1">
+<link rel="stylesheet" href="./image-fields.css?v=book1">
+<script defer src="./media-upload.js?v=book1"></script>
+<script src="./image-fields.js?v=book1"></script>
 <link rel="stylesheet" href="./chapter-nav.css">
 </head>
 <body>
@@ -273,64 +277,10 @@ function toggleAdminMode(){
   render();
 }
 function entityUid(){return 'e'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
-function extractDriveFileId(url){
-  const raw=(url||'').trim();
-  if(!raw)return '';
-  const patterns=[
-    /lh3\.googleusercontent\.com\/d\/([^/=?#]+)/,
-    /drive\.google\.com\/file\/d\/([^/?#]+)/,
-    /drive\.google\.com\/open\?id=([^&#]+)/,
-    /drive\.google\.com\/uc\?id=([^&#]+)/,
-    /[?&]id=([^&#]+)/
-  ];
-  for(const p of patterns){
-    const m=raw.match(p);
-    if(m&&m[1])return decodeURIComponent(m[1]);
-  }
-  return '';
-}
-function normalizeImageUrl(url){
-  return imageUrlCandidates(url)[0]||'';
-}
-function driveResourceKey(url){try{return new URL(String(url||'').trim()).searchParams.get('resourcekey')||'';}catch{return '';}}
-function imageUrlCandidates(url){
-  const raw=(url||'').trim();
-  if(!raw)return [];
-  const id=extractDriveFileId(raw);
-  const urls=[];
-  if(id){
-    const enc=encodeURIComponent(id);
-    const resource=driveResourceKey(raw),suffix=resource?`&resourcekey=${encodeURIComponent(resource)}`:'';
-    urls.push(`https://drive.google.com/thumbnail?id=${enc}&sz=w1200${suffix}`);
-    urls.push(`https://lh3.googleusercontent.com/d/${enc}=w1200${resource?'?resourcekey='+encodeURIComponent(resource):''}`);
-    urls.push(`https://drive.google.com/uc?export=view&id=${enc}${suffix}`);
-    urls.push(`https://drive.usercontent.google.com/download?id=${enc}&export=view${suffix}`);
-    urls.push(`https://drive.google.com/uc?export=download&id=${enc}${suffix}`);
-  }
-  urls.push(raw);
-  return [...new Set(urls)];
-}
-function setImageWithFallback(img,url,onFail){
-  const urls=imageUrlCandidates(url);
-  if(!img||!urls.length){onFail&&onFail();return;}
-  let index=0;
-  img.onerror=()=>{
-    index++;
-    if(index<urls.length){
-      img.src=urls[index];
-      return;
-    }
-    img.onerror=null;
-    onFail&&onFail();
-  };
-  img.src=urls[index];
-}
-function openableImageUrl(url){
-  const raw=(url||'').trim();
-  const id=extractDriveFileId(raw);
-  const resource=driveResourceKey(raw);
-  return id?`https://drive.google.com/file/d/${encodeURIComponent(id)}/view?usp=sharing${resource?'&resourcekey='+encodeURIComponent(resource):''}`:raw;
-}
+function normalizeImageUrl(url){return AdventureClues.safeUrl(url);}
+function setImageWithFallback(img,url,onFail){AdventureClues.showImage(img,url,onFail);}
+function openableImageUrl(url){return AdventureClues.original(url);}
+AdventureFields.bind('detail-img-inp',()=>AdventureFields.noteTarget(nodes,activeDetailId,document.getElementById('detail-title-inp').value));
 function openImage(url){
   const target=openableImageUrl(url);
   if(target)window.open(target,'_blank','noopener');
@@ -673,6 +623,7 @@ function syncNodeToEntity(n){
     imageWidth:normalizeImageWidth(n.imageWidth),
     note:n.note||'',
     sourceNodeId:n.id,
+    clueIds:n.clueIds||existing?.clueIds||[],
     created:existing?.created||n.created||new Date().toLocaleDateString('zh-TW')
   };
   if(existing)Object.assign(existing,payload);
@@ -741,7 +692,7 @@ function saveDetailEdit(){
   n.title=title;
   n.tag=document.getElementById('detail-tag-inp').value;
   n.status=document.getElementById('detail-status-inp').value;
-  n.imageUrl=normalizeImageUrl(document.getElementById('detail-img-inp').value);
+  AdventureClues.replaceCover(n,normalizeImageUrl(document.getElementById('detail-img-inp').value));
   n.imageWidth=normalizeImageWidth(document.getElementById('detail-img-width-inp').value);
   n.note=document.getElementById('detail-note-inp').value;
   n.updatedAt=nowIso();

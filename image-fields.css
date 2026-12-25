@@ -1,0 +1,15 @@
+.adv-field-actions {display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:7px 0;min-width:0}
+.adv-field-actions button,.adv-field-strip button {font:inherit;font-size:13px;line-height:1.5;cursor:pointer;color:#5d584f;border:1px solid #d9d4cb;border-radius:7px;background:#fff;padding:7px 10px;white-space:normal}
+.adv-field-actions button:first-child {background:#edf5f0;border-color:#b6d1c3;color:#235845;font-weight:500}
+.adv-field-strip {display:flex;overflow-x:auto;gap:8px;min-width:0;max-width:100%}
+.adv-field-strip>div {flex:none;background:#fff;border:1px solid #ded7cb;border-radius:7px;padding:5px;text-align:center;margin:0 0 6px}
+.adv-field-strip img {width:100px;height:68px;object-fit:contain;border-radius:4px;background:#f8f6f0}
+.adv-field-strip span {display:block;font-size:12px;color:#6a6254;margin:3px}
+.adv-field-strip button {padding:4px;width:33px;margin:1px}
+.adv-field-strip button:disabled {opacity:.38;cursor:default}
+.adv-field-actions button:hover,.adv-field-strip button:enabled:hover {background:#e2efea;color:#234e3c}
+@media(max-width:600px){
+  .adv-field-actions button,.adv-field-strip button {min-height:40px}
+  .adv-field-strip button {width:40px}
+  .adv-field-strip img {width:118px}
+}
