@@ -79,6 +79,7 @@ body.mobile-cloud-reader .card-actions{display:none!important}
 }
 </style>
 <script src="./adventure-shared.js?v=book1"></script>
+<script src="./book-layout.js?v=layout1"></script>
 <link rel="stylesheet" href="./media-upload.css?v=book1">
 <link rel="stylesheet" href="./image-fields.css?v=book1">
 <script defer src="./media-upload.js?v=book1"></script>
@@ -416,7 +417,7 @@ function syncEntryToNode(entry,app){
   if(!node)return;
   node.title=entry.name;
   node.tag=entityTypeToNodeTag(entry.type);
-  node.note=entry.note||'';
+  AdventureLayout.setNote(node,entry.note||'');
   AdventureClues.replaceCover(node,normalizeImageUrl(entry.imageUrl||''));
   node.imageWidth=normalizeImageWidth(entry.imageWidth);
   node.entityId=entry.id;

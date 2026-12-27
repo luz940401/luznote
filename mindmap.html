@@ -77,6 +77,7 @@ textarea.inp{min-height:110px;resize:vertical;line-height:1.7}
 }
 </style>
 <script src="./adventure-shared.js?v=book1"></script>
+<script src="./book-layout.js?v=layout1"></script>
 <link rel="stylesheet" href="./media-upload.css?v=book1">
 <link rel="stylesheet" href="./image-fields.css?v=book1">
 <script defer src="./media-upload.js?v=book1"></script>
@@ -694,7 +695,7 @@ function saveDetailEdit(){
   n.status=document.getElementById('detail-status-inp').value;
   AdventureClues.replaceCover(n,normalizeImageUrl(document.getElementById('detail-img-inp').value));
   n.imageWidth=normalizeImageWidth(document.getElementById('detail-img-width-inp').value);
-  n.note=document.getElementById('detail-note-inp').value;
+  AdventureLayout.setNote(n,document.getElementById('detail-note-inp').value);
   n.updatedAt=nowIso();
   if(shouldSyncNodeToEntity(n))syncNodeToEntity(n);
   scheduleCloudSave();

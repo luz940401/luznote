@@ -287,16 +287,27 @@ body.mobile-cloud-reader .node-row{gap:0}
 header .logo{white-space:nowrap}
 .header-actions{justify-content:flex-end}
 body.mobile-cloud-reader #book-config,body:not(.mobile-cloud-reader) #unlock-editor{display:none}
-#book-editor{margin:auto;border:1px solid #ded6c7;padding:0;background:#fffcf6;border-radius:15px;max-height:90dvh;width:min(520px,94vw);color:#38372e}
+#book-editor{margin:auto;border:1px solid #ded6c7;padding:0;background:#fffcf6;border-radius:15px;max-height:90vh;max-height:90dvh;width:min(910px,94vw);color:#38372e;overscroll-behavior:contain}
 #book-editor::backdrop{background:rgba(19,31,26,.57)}
-#book-settings{padding:23px;display:grid;gap:16px}
+#book-settings{padding:23px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
 #book-settings h2{font:600 22px 'Noto Serif TC',serif;color:#213e33}
 #book-settings p{font-size:13px;line-height:1.7;color:#736a5c}
 #book-settings label{font-size:13px;display:block}
-#book-settings input{margin-top:5px;font-size:15px;width:100%}
+#book-settings input,#book-settings select{margin-top:5px;font-size:15px;width:100%;min-width:0}
 #book-settings a{font-size:13px;color:#335c50}
 #book-settings #book-error{color:#9f3023}
 #book-error:empty{display:none}
+.binding-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.binding-section{display:grid;align-content:start;gap:14px;min-width:0}
+.binding-section h3{font:600 17px 'Noto Serif TC',serif;color:#315749}
+.binding-section+.binding-section{border-left:1px solid #ded6c7;padding-left:24px}
+.binding-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 15px}
+.binding-controls input[type=range]{display:block;accent-color:#315749;cursor:pointer;height:24px}
+.binding-controls output{float:right;color:#315749;font-size:12px;font-variant-numeric:tabular-nums}
+#book-sample{background:#fff6e2;border:1px solid #dfcfaf;border-radius:6px;padding:13px 17px;height:190px;overflow:auto;color:#382d22;letter-spacing:.035em;overflow-wrap:anywhere}
+#book-settings #book-sample p{color:inherit;font:inherit;text-align:inherit;text-indent:inherit}
+#book-sample p+p{margin-top:var(--sample-gap)}
+.binding-save{border-top:1px solid #ded6c7;padding-top:15px}
 .binding-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .binding-info{display:grid;grid-template-columns:32% 1fr;align-items:center;gap:18px}
 .binding-preview{aspect-ratio:5/7;border-radius:3px 8px 8px 3px;background:#234337;color:#f2da97;position:relative;display:grid;place-items:center;box-shadow:inset 5px 0 3px #0003,1px 3px 8px #382e2122;overflow:hidden}
@@ -304,6 +315,14 @@ body.mobile-cloud-reader #book-config,body:not(.mobile-cloud-reader) #unlock-edi
 .binding-preview span{max-width:95%;font:600 17px 'Noto Serif TC',serif;overflow-wrap:anywhere;text-align:center;padding:10px}
 .binding-text{display:grid;gap:10px;min-width:0}
 #book-buttons{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+@media(max-width:810px){
+  #book-editor{width:min(510px,94vw)}
+  .binding-columns{grid-template-columns:minmax(0,1fr);gap:16px}
+  .binding-section+.binding-section{border-left:0;border-top:1px solid #ded6c7;padding:14px 0 0}
+  #book-settings select{font-size:16px}
+  .binding-controls input[type=range]{height:30px}
+  #book-sample{height:235px}
+}
 @media(min-width:901px) and (max-width:1640px){header .logo em{display:none}header .hbtn{padding:6px 8px}header .header-actions{gap:4px}}
 @media(max-width:600px){.book-open{padding:7px 9px}.edit-form .form-group,.child-form .form-group{min-width:0}.edit-form textarea,.child-form textarea,#book-settings input{font-size:16px}#book-settings{padding:17px}.binding-info{gap:12px}}
 #phone-connection{display:none}
@@ -328,6 +347,9 @@ body.mobile-cloud-reader #book-config,body:not(.mobile-cloud-reader) #unlock-edi
 }
 </style>
 <script src="./adventure-shared.js?v=book1"></script>
+<script src="./book-layout.js?v=layout1"></script>
+<link href="./book-edit.css?v=layout1" rel="stylesheet">
+<script src="./book-edit.js?v=layout1"></script>
 <link rel="stylesheet" href="./media-upload.css?v=book1">
 <link rel="stylesheet" href="./image-fields.css?v=book1">
 <script defer src="./media-upload.js?v=book1"></script>
@@ -565,31 +587,66 @@ body.mobile-cloud-reader #book-config,body:not(.mobile-cloud-reader) #unlock-edi
   </div>
 </div>
 
-<!-- 設定雲端 URL Modal -->
+<!-- 冒險書封面與排版 -->
 <dialog id="book-editor" aria-labelledby="book-editor-title">
   <form id="book-settings">
     <div class="binding-head">
       <h2 id="book-editor-title">冒險書設定</h2>
       <button class="hbtn" type="button" onclick="document.getElementById('book-editor').close()" aria-label="關閉">✕</button>
     </div>
-    <p>每條主線是一章，子節點會列在章節目錄裡。插圖位置可在每則筆記的編輯畫面調整。</p>
-    <div class="binding-info">
-      <div class="binding-preview"><img id="book-cover-preview" alt="" hidden><span id="cover-state">冒險記錄</span></div>
-      <div class="binding-text">
-        <label>書名<input class="inp" id="book-title" maxlength="80" placeholder="冒險筆記"></label>
-        <label>副標題<input class="inp" id="book-subtitle" maxlength="140" placeholder="例如　北境遠征篇"></label>
-        <label>冒險者<input class="inp" id="book-players" maxlength="200" placeholder="團名或玩家姓名"></label>
-      </div>
-    </div>
-    <div>
-      <label>封面插圖（選填）<input class="inp" id="book-cover" placeholder="貼上 Google Drive 連結，或從下方選圖"></label>
-      <div id="book-buttons"><button class="hbtn" id="book-remove" type="button">移除封面圖</button></div>
+    <div class="binding-columns">
+      <section class="binding-section" aria-labelledby="binding-cover-label">
+        <h3 id="binding-cover-label">封面</h3>
+        <div class="binding-info">
+          <div class="binding-preview"><img id="book-cover-preview" alt="" hidden><span id="cover-state">冒險筆記</span></div>
+          <div class="binding-text">
+            <label>書名<input class="inp" id="book-title" maxlength="80" placeholder="冒險筆記"></label>
+            <label>副標題<input class="inp" id="book-subtitle" maxlength="140" placeholder="例如　北境遠征篇"></label>
+            <label>冒險者<input class="inp" id="book-players" maxlength="200" placeholder="團名或玩家姓名"></label>
+          </div>
+        </div>
+        <div>
+          <label>封面插圖（選填）<input class="inp" id="book-cover" placeholder="貼上 Google Drive 連結，或從下方選圖"></label>
+          <div id="book-buttons"><button class="hbtn" id="book-remove" type="button">移除封面圖</button></div>
+        </div>
+        <p>主線自動成章，子節點會列在目錄裡。要在內文中加入插圖，請編輯該則筆記。</p>
+      </section>
+      <section class="binding-section" aria-labelledby="binding-type-label">
+        <div class="binding-head">
+          <h3 id="binding-type-label">全書內文排版</h3>
+          <button class="hbtn" type="button" id="book-reset-type">還原預設排版</button>
+        </div>
+        <div class="binding-controls" id="book-typography">
+          <label>字體<select id="book-font" class="sel">
+            <option value="serif">明體</option><option value="sans">黑體</option>
+            <option value="kai">楷體</option><option value="rounded">圓體</option>
+          </select></label>
+          <label>對齊方式<select id="book-align" class="sel">
+            <option value="justify">左右對齊</option><option value="left">靠左</option>
+            <option value="center">置中</option><option value="right">靠右</option>
+          </select></label>
+          <div><label for="book-size">字體大小<output for="book-size" id="book-size-out"></output></label>
+            <input id="book-size" type="range" min="14" max="28" step="1"></div>
+          <div><label for="book-line-height">行距<output for="book-line-height" id="book-line-height-out"></output></label>
+            <input id="book-line-height" type="range" min="1.3" max="2.4" step="0.01"></div>
+          <div><label for="book-gap">段落間距<output for="book-gap" id="book-gap-out"></output></label>
+            <input id="book-gap" type="range" min="0" max="2" step="0.1"></div>
+          <div><label for="book-indent">首行縮排<output for="book-indent" id="book-indent-out"></output></label>
+            <input id="book-indent" type="range" min="0" max="2" step="0.5"></div>
+        </div>
+        <div id="book-sample" role="region" aria-label="內文排版預覽" tabindex="0">
+          <p>黃昏時，我們終於走出森林，來到石橋旁。</p>
+          <p>對岸亮起一盞燈。</p>
+        </div>
+        <p>玩家可自行放大或縮小文字。若裝置缺少指定字體，瀏覽器會使用替代字體。</p>
+      </section>
     </div>
     <p id="book-error" role="alert"></p>
-    <div class="binding-head"><a href="./book.html?local=1" target="_blank" rel="noopener">預覽已儲存的版本 ↗</a><button class="btn pri">儲存冒險書設定</button></div>
+    <div class="binding-head binding-save"><a href="./book.html?local=1" target="_blank" rel="noopener">預覽已儲存的版本 ↗</a><button class="btn pri">儲存冒險書設定</button></div>
   </form>
 </dialog>
 
+<!-- 設定雲端 URL Modal -->
 <div class="modal-bg" id="url-modal">
   <div class="modal">
     <h3>☁️ 設定 Google Sheets 雲端</h3>
@@ -1045,7 +1102,7 @@ function normalizeNode(n){
   if(n.note===undefined)n.note='';
   if(n.granDate===undefined)n.granDate=extractGranDateFromNote(n.note);
   n.granDate=normalizeGranDate(n.granDate);
-  if(n.granDate)n.note=syncGranDateToNote(n.note,n.granDate);
+  if(n.granDate)AdventureLayout.setNote(n,syncGranDateToNote(n.note,n.granDate));
   if(!n.tag)n.tag='事件';
   if(n.ci===undefined)n.ci=0;
   if(n.open===undefined)n.open=false;
@@ -1899,7 +1956,7 @@ function saveEntityModalEdit(){
     n.title=name;
     n.tag=entityTypeToNodeTag(type);
     n.granDate=extractGranDateFromNote(note)||normalizeGranDate(item.granDate);
-    n.note=syncGranDateToNote(note,n.granDate);
+    AdventureLayout.setNote(n,syncGranDateToNote(note,n.granDate));
     AdventureClues.replaceCover(n,imageUrl);
     n.clueIds=clueIds;
     n.imageWidth=imageWidth;
@@ -2153,6 +2210,39 @@ function initBookSettings(){
   const get=id=>document.getElementById(id);
   const cover=get('book-cover'), title=get('book-title'), dialog=get('book-editor');
   const img=get('book-cover-preview'), state=get('cover-state');
+  const sample=get('book-sample');
+  const fields={
+    font:get('book-font'),align:get('book-align'),size:get('book-size'),
+    lineHeight:get('book-line-height'),paragraphGap:get('book-gap'),indent:get('book-indent')
+  };
+  const units={size:' px',lineHeight:' 倍',paragraphGap:' 字',indent:' 字'};
+  function typography(){
+    return AdventureLayout.typography(Object.fromEntries(Object.entries(fields).map(([name,field])=>
+      [name,field.type==='range'?field.valueAsNumber:field.value])));
+  }
+  function renderSample(){
+    const style=typography();
+    for(const [name,unit] of Object.entries(units)){
+      const field=fields[name];
+      const value=style[name]+unit;
+      get(field.id+'-out').value=value;
+      field.setAttribute('aria-valuetext',value);
+    }
+    sample.style.fontFamily=AdventureLayout.fonts[style.font];
+    sample.style.fontSize=style.size+'px';
+    sample.style.lineHeight=style.lineHeight;
+    sample.style.textAlign=style.align;
+    sample.style.textIndent=style.indent+'em';
+    sample.style.setProperty('--sample-gap',style.paragraphGap+'em');
+  }
+  function setTypography(value){
+    const style=AdventureLayout.typography(value);
+    for(const [name,field] of Object.entries(fields))field.value=style[name];
+    renderSample();
+    sample.scrollTop=0;
+  }
+  get('book-typography').addEventListener('input',renderSample);
+  get('book-reset-type').onclick=()=>setTypography();
   function preview(){
     const url=cover.value.trim();
     get('book-remove').hidden=!url;
@@ -2170,8 +2260,9 @@ function initBookSettings(){
     get('book-subtitle').value=current.subtitle||'';
     get('book-players').value=current.players||'';
     cover.value=current.coverUrl||'';
+    setTypography(current.typography);
     get('book-error').textContent='';
-    preview();dialog.showModal();
+    preview();dialog.showModal();dialog.scrollTop=0;
   };
   AdventureFields.bind('book-cover',()=>({category:'cover',groupId:'book',groupName:'冒險書封面',title:title.value.trim()||'冒險筆記'}));
   get('book-buttons').prepend(dialog.querySelector('.adv-field-actions'));
@@ -2186,7 +2277,8 @@ function initBookSettings(){
       get('book-error').textContent='請貼上可分享的圖片網址，或選擇上傳圖片。';return;
     }
     makeBackup('修改冒險書設定前自動備份');
-    book={title:title.value.trim(),subtitle:get('book-subtitle').value.trim(),players:get('book-players').value.trim(),coverUrl:url,updatedAt:nowIso()};
+    book={...currentData().book,title:title.value.trim(),subtitle:get('book-subtitle').value.trim(),
+      players:get('book-players').value.trim(),coverUrl:url,typography:typography(),updatedAt:nowIso()};
     save();dialog.close();
   };
   get('unlock-editor').onclick=()=>AdventureUpload.authorize(async ()=>{
@@ -2221,6 +2313,15 @@ function bindNoteImages(prefix,id){
   const group=document.createElement('label');group.className='form-group';
   const label=document.createElement('span');label.className='form-label';label.textContent='冒險書插圖位置';
   group.append(label,select);mode.parentElement.after(group);
+  const field=part=>document.getElementById(prefix+'-'+part+'-'+id);
+  BookEdit.attach(field('n'),{
+    layout:child?null:nodes[id]?.bookLayout,
+    images:field('img'),
+    target:()=>AdventureFields.noteTarget(nodes,id,field('t').value,child),
+    book:()=>currentData().book,
+    preview:()=>({title:field('t').value,tag:field('tag').value,granDate:field('gran').value,
+      imageMode:mode.value,imagePlacement:select.value,imageWidth:field('img-width').value})
+  });
 }
 function buildEditForm(n){
   const ef=document.createElement('div');ef.className='edit-form';ef.onclick=e=>e.stopPropagation();
@@ -2257,6 +2358,7 @@ function buildEditForm(n){
       n.title=document.getElementById('ef-t-'+n.id).value||n.title;
       n.granDate=normalizeGranDate(document.getElementById('ef-gran-'+n.id).value);
       n.note=syncGranDateToNote(document.getElementById('ef-n-'+n.id).value,n.granDate);
+      BookEdit.save(noteInput,n);
       n.tag=document.getElementById('ef-tag-'+n.id).value;
       n.status=document.getElementById('ef-status-'+n.id).value;
       n.imageUrls=[...new Set(document.getElementById('ef-img-'+n.id).value.split(/\r?\n/).map(v=>v.trim()).filter(Boolean))];
@@ -2324,6 +2426,7 @@ function buildChildForm(pid){
       const nid=mk(t,note,tag,pid,ci,imageUrls[0]||'',status,granDate,imageUrls,document.getElementById('cf-img-mode-'+pid).value);
       nodes[nid].imageWidth=normalizeImageWidth(document.getElementById('cf-img-width-'+pid).value);
       nodes[nid].imagePlacement=document.getElementById('cf-placement-'+pid).value;
+      BookEdit.save(noteInput,nodes[nid]);
       if(imageUrls.length)nodes[nid].open=true;
       nodes[pid].children.push(nid);nodes[pid].expanded=true;
       addingChildOf=null;save();render();

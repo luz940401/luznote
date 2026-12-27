@@ -183,7 +183,11 @@ button:disabled {opacity:.4;cursor:default}
   overflow-wrap:anywhere;
   margin:0;
 }
-.prose+.prose {margin-top:.5em}
+.prose+.prose {margin-top:var(--paragraph-gap,.5em)}
+.note {font-family:var(--reading-font,var(--serif));line-height:var(--reading-line,1.86)}
+.gallery.inline-art {clear:both;padding:10px 0}
+.inline-art .caption {text-align:center;overflow-wrap:anywhere;color:var(--soft);font:14px/1.5 var(--serif);max-height:3em;overflow:auto;margin-top:5px}
+.inline-art .gallery-controls {align-self:center;white-space:nowrap}
 .mention {font-weight:600;color:var(--red);text-decoration:underline dashed;text-underline-offset:.23em;cursor:pointer}
 .mention:hover {background:#e1bf7466}
 .plate .flow {display:grid;place-items:stretch}

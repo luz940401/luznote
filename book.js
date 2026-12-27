@@ -17,8 +17,11 @@
   function read(key) {
     try { return localStorage.getItem(key); } catch { return null; }
   }
+  const L=AdventureLayout;
+  const draft=new URLSearchParams(location.search).has('draft') && window.frameElement?.adventureDraft;
   const pref = 'adventure-book-';
   function save(key, value) {
+    if(draft)return;
     try { localStorage.setItem(pref + key, value); } catch { /* Private storage may be disabled. */ }
   }
 
@@ -43,6 +46,11 @@
   }
   // The reader never writes the campaign or pushes anything to the sync service.
   async function load() {
+    if(draft){
+      $('source').textContent='未儲存試讀';
+      document.querySelector('.toolbar a').hidden=true;
+      return draft;
+    }
     if (demo) return sample();
     const local = AdventureClues.read() || {};
     const url = read('adventure-notes-gs-url') || read('dnd-gs-url');
@@ -77,6 +85,11 @@
   let book, wordPattern, bookmark, currentMark;
   function indexData(data) {
     book = data.book || {};
+    type=L.typography(book.typography);
+    const saved=read(pref+'zoom');
+    zoom=draft||!saved?1:Math.min(3,Math.max(.4,Number(saved)||1));
+    fontSize=Math.min(36,Math.max(12,Math.round(type.size*zoom)));
+    zoom=fontSize/type.size;
     book.title = String(book.title || '').trim() || '冒險筆記';
     document.title = book.title + '・冒險書';
     let chapter = 0;
@@ -106,14 +119,16 @@
       .map(s => s.replace(/[.*+?^$(){}|[\]\\]/g,'\\$&'));
     if (escaped.length) wordPattern = new RegExp(escaped.join('|'), 'g');
     try { bookmark = JSON.parse(read(pref + (demo?'demo-bookmark':'bookmark'))); } catch {}
-    if (!byId.has(bookmark?.id)) bookmark = null;
+    if (draft||!byId.has(bookmark?.id)) bookmark = null;
   }
 
   // Preserve formatting across paragraphs and page breaks without injecting note HTML.
-  function paragraphs(note, owner) {
+  function paragraphs(note, owner, blocks=null) {
     const result = [];
     let bold = false, underline = false;
-    for (const line of String(note || '').replace(/\r\n?/g,'\n').split('\n')) {
+    for (const block of blocks||String(note||'').replace(/\r\n?/g,'\n').split('\n').map(raw=>({raw,kind:'text'}))) {
+      if(block.kind!=='text'){result.push(block);continue;}
+      const line=block.raw;
       let text = '';
       const spans = [];
       function append(part, term) {
@@ -136,7 +151,7 @@
           append(part.slice(last));
         }
       }
-      result.push({text, spans});
+      result.push({...block,text,spans});
     }
     return result;
   }
@@ -298,7 +313,7 @@
   }
 
   const narrow = matchMedia('(max-width:780px)');
-  let single, fontSize = Math.max(15, Math.min(25, Number(read(pref+'size')) || 18));
+  let single, fontSize, type, zoom;
   let layout = read(pref+'layout'), pages, current = 0;
   const imageMark = 1e9;
   const pageFor = new Map();
@@ -393,7 +408,7 @@
     const flow = probe.querySelector('.flow');
     const height = flow.clientHeight;
     const fits = () => flow.scrollHeight <= height;
-    const leading = fontSize * 1.86;
+    const leading = fontSize * type.lineHeight;
     let chapter = '', active;
     pages = [null,null];
     pageFor.clear();
@@ -417,6 +432,7 @@
       const text = line.text;
       while (startAt < text.length) {
         const p = el('p', 'prose');
+        L.setType(p,{...type,...line.style},zoom,line.continued||startAt>0);
         flow.append(p);
         // Bound layout work per trial even for a single pasted wall of text.
         const ceiling = Math.max(512, Math.ceil(flow.clientWidth * height / (fontSize * fontSize) * 4));
@@ -456,11 +472,14 @@
         chapter = item.title;
       }
       const n = item.node;
-      const lines = paragraphs(String(n.note || '').replace(n.granDate ? /^格蘭[歷曆][：:][^\n]*\n?/m : /$^/, ''), n);
-      const hasText = lines.some(line => line.text.trim());
+      const text=String(n.note||'').replace(/\r\n?/g,'\n');
+      const blocks=L.blocks(text,n.bookLayout,!!n.granDate);
+      const lines=paragraphs(text,n,blocks);
+      const hasText=lines.some(line=>line.text?.trim());
       const placement = n.imagePlacement || 'before';
       const separate = ['page','spread'].includes(placement);
-      const art = imagesOf(n).length ? gallery(n, item.title, placement) : null;
+      const rest=L.remaining(imagesOf(n),n.bookLayout);
+      const art = rest.length ? gallery({imageUrls:rest,imageMode:n.imageMode}, item.title, placement) : null;
       const header = heading(item);
       flow.append(header);
       const slot = Math.round(Math.min(height, Math.max(176, height * .47), 280));
@@ -478,18 +497,30 @@
       }
       start(item,-1);
       item.start = active.number;
-      function addIllustration() {
-        flow.append(art);
+      function addIllustration(figure,mark) {
+        flow.append(figure);
         if (!fits()) {
-          art.remove();
+          figure.remove();
           finish();
-          start(item, placement === 'after' ? imageMark : 0);
-          flow.append(art);
+          flow.append(figure);
         }
+        start(item,mark);
       }
-      if (before) addIllustration();
-      lines.forEach((line,i) => { if (line.text.trim()) paragraph(item, line, i); });
-      if (art && placement === 'after') addIllustration();
+      if (before) addIllustration(art,-.5);
+      lines.forEach((line,i) => {
+        if(line.kind==='break'){
+          if(flow.children.length>1||flow.firstChild?.tagName!=='HEADER')finish();
+        }else if(line.kind==='art'){
+          const figure=gallery({imageUrls:line.urls,imageMode:line.mode},line.caption||item.title,'inline-art');
+          const fraction=line.width/100;
+          figure.style.setProperty('--art-width',line.width+'%');
+          figure.style.setProperty('--art-height',Math.round(Math.min(height,Math.max(Math.min(slot,148),Math.min(slot,flow.clientWidth*fraction*.74)+36)))+'px');
+          if(line.caption)figure.append(el('div','caption',line.caption));
+          addIllustration(figure,i);
+        }else if(line.text.length)paragraph(item,line,i);
+        else if(line.raw==='')paragraph(item,{...line,text:' ',spans:[{start:0,end:1}]},i);
+      });
+      if (art && placement === 'after') addIllustration(art,imageMark);
       if (art && separate) {
         finish();
         const wide = placement === 'spread' && !single;
@@ -619,8 +650,10 @@
     single = narrow.matches || layout === 'single';
     document.body.classList.toggle('single',single);
     document.documentElement.style.setProperty('--body-size',fontSize+'px');
-    $('smaller').disabled = fontSize <= 15 || !sections.length;
-    $('larger').disabled = fontSize >= 25 || !sections.length;
+    document.documentElement.style.setProperty('--reading-font',L.fonts[type.font]);
+    document.documentElement.style.setProperty('--reading-line',type.lineHeight);
+    $('smaller').disabled = fontSize <= 12 || !sections.length;
+    $('larger').disabled = fontSize >= 36 || !sections.length;
     $('layout').disabled = !sections.length;
     $('layout').querySelector('span').textContent = single?'雙頁':'單頁';
     $('contents').disabled = !sections.length;
@@ -636,8 +669,9 @@
     refresh();
   };
   function setFont(delta) {
-    fontSize = Math.min(25,Math.max(15,fontSize+delta));
-    save('size',fontSize);
+    fontSize = Math.min(36,Math.max(12,fontSize+delta));
+    zoom=fontSize/type.size;
+    save('zoom',zoom);
     refresh();
   }
   $('smaller').onclick = () => setFont(-1);
