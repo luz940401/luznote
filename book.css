@@ -8,7 +8,6 @@
   --paper:#fff8e7;
   --red:#8f392a;
   --ui:#304640;
-  --serif:"Songti TC","Noto Serif TC","PMingLiU",Georgia,serif;
   --body-size:18px;
   --margin:clamp(20px,3.3vw,48px);
   --height:clamp(470px,calc(100vh - 166px),920px);
@@ -23,7 +22,7 @@ body {
   min-height:100vh;
   min-height:100dvh;
   color:var(--ui);
-  font:15px/1.5 system-ui,"Microsoft JhengHei",sans-serif;
+  font:15px/1.5 var(--adventure-font);
   -webkit-text-size-adjust:100%;
 }
 button,a,input {touch-action:manipulation;cursor:pointer;color:inherit;font:inherit}
@@ -52,10 +51,10 @@ button:disabled {opacity:.4;cursor:default}
 .tool:enabled:hover,a.tool:hover,.gallery-controls button:enabled:hover {background:#fffaf0}
 #source {font-size:13px;color:#666756;flex:1;padding-left:10px}
 .font-tools {gap:0;border-left:1px solid #baa887;padding-left:7px}
-.font-tools button {font:600 18px Georgia,serif}
+.font-tools button {font:600 18px var(--adventure-font)}
 #smaller {font-size:15px}
 .page-ref {text-align:center;display:flex;flex-direction:column;align-items:center;min-width:0;width:min(36%,310px)}
-#position {font:15px/1.4 var(--serif);letter-spacing:.05em}
+#position {font:15px/1.4 var(--adventure-font);letter-spacing:.05em}
 #progress {margin:0;width:100%;height:22px;accent-color:var(--cloth)}
 #binding {
   position:relative;
@@ -89,7 +88,7 @@ button:disabled {opacity:.4;cursor:default}
   text-align:center;
   padding-top:9px;
   pointer-events:none;
-  font:16px Georgia,serif;
+  font:16px var(--adventure-font);
 }
 .ribbon::after {content:"✧"}
 #fold {position:absolute;inset:8px 9px 14px;z-index:3;pointer-events:none;overflow:hidden;perspective:1700px}
@@ -99,7 +98,7 @@ button:disabled {opacity:.4;cursor:default}
 .sheet>:nth-child(2) {transform:rotateY(180deg)}
 #fold>.still {position:absolute;width:50%;height:100%}
 .loading {grid-column:1/-1;background:var(--paper);display:grid;place-items:center;padding:18px}
-.cover,.paper {font-family:var(--serif);border-radius:4px;min-height:0;overflow-wrap:anywhere;position:relative}
+.cover,.paper {font-family:var(--adventure-font);border-radius:4px;min-height:0;overflow-wrap:anywhere;position:relative}
 .cover {
   padding:clamp(12px,2vw,24px);
   color:var(--gold);
@@ -128,7 +127,7 @@ button:disabled {opacity:.4;cursor:default}
 .cover h1 {
   color:#f8e3b5;
   letter-spacing:.12em;text-indent:.12em;
-  font:600 clamp(28px,3.8vw,51px)/1.4 var(--serif);
+  font:600 clamp(28px,3.8vw,51px)/1.4 var(--adventure-font);
   text-shadow:0 2px 2px #142d28;
   text-wrap:balance;
 }
@@ -141,7 +140,7 @@ button:disabled {opacity:.4;cursor:default}
 .actions button,.actions a {
   text-decoration:none;
   border:1px solid var(--gold);border-radius:3px;
-  font:600 15px/1.6 var(--serif);letter-spacing:.09em;
+  font:600 15px/1.6 var(--adventure-font);letter-spacing:.09em;
   padding:9px 18px;color:#ffedc4;
 }
 .actions :first-child,.actions :hover {background:#eed9ac;color:#183732}
@@ -163,8 +162,8 @@ button:disabled {opacity:.4;cursor:default}
 .running {letter-spacing:.13em;margin-bottom:clamp(12px,2.4vh,23px)}
 .running span {max-width:72%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .running::before,.running::after {content:"";height:1px;background:var(--rule);flex:1}
-.paper footer {font:italic 16px Georgia,serif;margin-top:clamp(8px,1.8vh,18px)}
-.paper footer::before,.paper footer::after {content:"✧";color:#ae9165;font:13px Georgia,serif}
+.paper footer {font:italic 16px var(--adventure-font);margin-top:clamp(8px,1.8vh,18px)}
+.paper footer::before,.paper footer::after {content:"✧";color:#ae9165;font:13px var(--adventure-font)}
 .flow {flex:1 1 0;min-height:0;overflow:auto;scrollbar-width:thin;display:flow-root}
 .flow>header {display:flow-root;clear:both;padding-bottom:.8em}
 .flow>header:not(:first-child) {padding-top:1.15em}
@@ -176,7 +175,7 @@ button:disabled {opacity:.4;cursor:default}
 .chapter {text-align:center;letter-spacing:.32em;padding-top:.35em}
 .flow h2+.meta {text-align:center}
 .prose,.note {
-  font:400 var(--body-size)/1.86 var(--serif);
+  font:400 var(--body-size)/1.86 var(--adventure-font);
   letter-spacing:.035em;
   text-align:justify;
   white-space:pre-wrap;
@@ -184,9 +183,9 @@ button:disabled {opacity:.4;cursor:default}
   margin:0;
 }
 .prose+.prose {margin-top:var(--paragraph-gap,.5em)}
-.note {font-family:var(--reading-font,var(--serif));line-height:var(--reading-line,1.86)}
+.note {font-family:var(--reading-font,var(--adventure-font));line-height:var(--reading-line,1.86)}
 .gallery.inline-art {clear:both;padding:10px 0}
-.inline-art .caption {text-align:center;overflow-wrap:anywhere;color:var(--soft);font:14px/1.5 var(--serif);max-height:3em;overflow:auto;margin-top:5px}
+.inline-art .caption {text-align:center;overflow-wrap:anywhere;color:var(--soft);font:14px/1.5 var(--adventure-font);max-height:3em;overflow:auto;margin-top:5px}
 .inline-art .gallery-controls {align-self:center;white-space:nowrap}
 .mention {font-weight:600;color:var(--red);text-decoration:underline dashed;text-underline-offset:.23em;cursor:pointer}
 .mention:hover {background:#e1bf7466}
@@ -204,7 +203,7 @@ button:disabled {opacity:.4;cursor:default}
 }
 .entry:hover,.entry[aria-current] {color:var(--red);background:#cc9f5721}
 .entry b {font-size:clamp(17px,1.6vw,21px);font-weight:600}
-.entry i,.entry em {font:italic 16px Georgia,serif;color:var(--soft)}
+.entry i,.entry em {font:italic 16px var(--adventure-font);color:var(--soft)}
 .entry i {min-width:2ch}
 .entry em {margin-left:auto}
 .entry span {min-width:16px;flex:1;border-bottom:1px dotted #997e56}
@@ -235,7 +234,7 @@ button:disabled {opacity:.4;cursor:default}
 .illustration img,.enlarged img {display:block;object-fit:contain;max-width:100%;max-height:100%}
 .illustration img {width:100%;height:100%}
 .illustration svg,.enlarged svg {width:100%;height:100%;max-width:1000px;max-height:100%;min-height:0}
-.gallery-controls {font:14px/1.2 Georgia,serif;color:var(--soft);gap:4px}
+.gallery-controls {font:14px/1.2 var(--adventure-font);color:var(--soft);gap:4px}
 .gallery-controls button {height:37px;width:38px;display:grid;place-items:center;border-radius:6px}
 .gallery-controls output {min-width:42px;text-align:center}
 dialog {
@@ -244,7 +243,7 @@ dialog {
   max-height:86dvh;
   border:1px solid var(--rule);border-radius:7px;
   background:var(--paper);color:var(--ink);
-  font-family:var(--serif);
+  font-family:var(--adventure-font);
   box-shadow:0 18px 67px #140e0873;
   overflow-wrap:anywhere;
 }

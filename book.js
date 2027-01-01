@@ -44,7 +44,7 @@
       clues:[{id:'seal',kind:'信件',title:'封蠟上的字',location:'醉龍酒館',images:['letter','bridge'],note:'水聲消失時，橋下的誓言才會被聽見。'}]
     };
   }
-  // The reader never writes the campaign or pushes anything to the sync service.
+  // Loading and reading pages never publish changes.
   async function load() {
     if(draft){
       $('source').textContent='未儲存試讀';
@@ -82,9 +82,24 @@
   }
 
   const sections = [], byId = new Map(), terms = new Map(), clues = new Map();
-  let book, wordPattern, bookmark, currentMark;
+  let book, wordPattern, bookmark, currentMark, campaign;
+  let editions = Object.create(null);
+  const coverId = '__cover__';
+  function editFor(id) {
+    const entry = Object.hasOwn(editions,id) && editions[id];
+    if (!entry || entry.deleted || !Array.isArray(entry.blocks)) return null;
+    if (id === coverId && String(entry.updatedAt||'') <= String(campaign.book?.updatedAt||'')) return null;
+    return entry;
+  }
   function indexData(data) {
-    book = data.book || {};
+    campaign=data;
+    sections.length=0;
+    byId.clear(); terms.clear(); clues.clear();
+    wordPattern=null;
+    if (!demo && !draft) editions=BookSync.load(data);
+    const front=editFor(coverId);
+    book = {...data.book};
+    if (front) for (const key of ['title','subtitle','players','coverUrl']) book[key]=String(front[key]||'');
     type=L.typography(book.typography);
     const saved=read(pref+'zoom');
     zoom=draft||!saved?1:Math.min(3,Math.max(.4,Number(saved)||1));
@@ -98,7 +113,8 @@
       const node = data.nodes?.[id];
       if (!node || typeof node !== 'object' || byId.has(id)) return;
       if (!depth) chapter++;
-      const item = {id, depth, chapter, node, title:String(node.title || '未命名筆記')};
+      const edit=editFor(id);
+      const item = {id, depth, chapter, node, edit, title:String(edit?.title || node.title || '未命名筆記')};
       byId.set(id, item);
       sections.push(item);
       for (const child of list(node.children)) add(child, depth + 1);
@@ -127,7 +143,7 @@
     const result = [];
     let bold = false, underline = false;
     for (const block of blocks||String(note||'').replace(/\r\n?/g,'\n').split('\n').map(raw=>({raw,kind:'text'}))) {
-      if(block.kind!=='text'){result.push(block);continue;}
+      if(block.kind==='art'||block.kind==='break'){result.push(block);continue;}
       const line=block.raw;
       let text = '';
       const spans = [];
@@ -277,12 +293,21 @@
 
   function showDetails(item) {
     const panel = $('details').querySelector('.scroll');
-    const name = item.name || item.title;
+    const section = sections.find(entry=>entry.node===item && entry.edit);
+    const name = section?.title || item.name || item.title;
     $('detail-title').textContent = name;
     panel.replaceChildren(el('div', 'meta', item.type || item.tag || '詞條'));
-    if (imagesOf(item).length) panel.append(gallery(item, name));
-    for (const line of paragraphs(item.note, item)) {
+    if (!section && imagesOf(item).length) panel.append(gallery(item, name));
+    const blocks=section?BookWriter.clean(section.edit.blocks):null;
+    for (const line of paragraphs(item.note, item, blocks)) {
+      if(line.kind==='break')continue;
+      if(line.kind==='art'){
+        panel.append(gallery({imageUrls:line.urls,imageMode:line.mode},line.caption||name));
+        if(line.caption)panel.append(el('p','meta',line.caption));
+        continue;
+      }
       const p = el('p', 'note');
+      if(section)BookWriter.format(p,line,type,zoom);
       paint(p, line, 0, line.text.length);
       panel.append(p);
     }
@@ -339,7 +364,7 @@
     } else {
       const link = el('a', '', '返回筆記');
       const example = el('a', '', '試讀範例');
-      example.href = './book.html?demo=1';
+      example.href = './book.html?v=han1&demo=1';
       link.href = './index.html';
       actions.append(link,example);
       node.querySelector('.filigree').after(el('p', '', '尚無章節，請先新增或同步冒險筆記。'));
@@ -370,8 +395,21 @@
         row.append(document.createTextNode(item.title));
       }
       row.append(el('span'), el('em', '', item.start - 1));
-      if (full && currentMark?.id === item.id) row.setAttribute('aria-current', 'true');
+      const active=full && currentMark?.id===item.id;
+      const sub=active && item.headings.filter(h=>h.mark.paragraph<=currentMark.paragraph).at(-1);
+      if (active&&!sub) row.setAttribute('aria-current', 'true');
       fragment.append(row);
+      for(const entry of item.headings){
+        const line=button('',()=>{
+          if(full)$('directory').close();
+          jump(entry.mark);
+        });
+        line.className='entry child chapter-link '+entry.kind;
+        line.style.setProperty('--indent',Math.min(5,item.depth+(entry.kind==='heading'?2:3))+'em');
+        line.append(document.createTextNode(entry.label),el('span'),el('em','',pageAt(entry.mark)-1));
+        if(entry===sub)line.setAttribute('aria-current','true');
+        fragment.append(line);
+      }
     }
     return fragment;
   }
@@ -392,6 +430,7 @@
   }
   function heading(item) {
     const node = el('header');
+    node.dataset.section=item.id;
     if (!item.depth) node.append(el('div', 'chapter', '第 ' + item.chapter + ' 章'));
     node.append(el(item.depth ? 'h3' : 'h2', '', item.title));
     const meta = [item.node.tag, item.node.granDate && '格蘭歷 ' + item.node.granDate].filter(Boolean);
@@ -431,8 +470,10 @@
       let startAt = 0, breaks, from = 0;
       const text = line.text;
       while (startAt < text.length) {
-        const p = el('p', 'prose');
-        L.setType(p,{...type,...line.style},zoom,line.continued||startAt>0);
+        const p = el(line.kind==='heading'?'h2':line.kind==='subheading'?'h3':'p', 'prose');
+        p.dataset.section=item.id;
+        p.dataset.block=index;
+        BookWriter.format(p,line,type,zoom,startAt>0);
         flow.append(p);
         // Bound layout work per trial even for a single pasted wall of text.
         const ceiling = Math.max(512, Math.ceil(flow.clientWidth * height / (fontSize * fontSize) * 4));
@@ -473,12 +514,18 @@
       }
       const n = item.node;
       const text=String(n.note||'').replace(/\r\n?/g,'\n');
-      const blocks=L.blocks(text,n.bookLayout,!!n.granDate);
+      const blocks=item.edit?BookWriter.clean(item.edit.blocks):L.blocks(text,n.bookLayout,!!n.granDate);
       const lines=paragraphs(text,n,blocks);
+      item.headings=[];
+      lines.forEach((line,paragraph)=>{
+        if(['heading','subheading'].includes(line.kind)&&line.text.trim()){
+          item.headings.push({kind:line.kind,label:line.text.trim(),mark:{id:item.id,paragraph,offset:0}});
+        }
+      });
       const hasText=lines.some(line=>line.text?.trim());
       const placement = n.imagePlacement || 'before';
       const separate = ['page','spread'].includes(placement);
-      const rest=L.remaining(imagesOf(n),n.bookLayout);
+      const rest=item.edit?[]:L.remaining(imagesOf(n),n.bookLayout);
       const art = rest.length ? gallery({imageUrls:rest,imageMode:n.imageMode}, item.title, placement) : null;
       const header = heading(item);
       flow.append(header);
@@ -498,6 +545,8 @@
       start(item,-1);
       item.start = active.number;
       function addIllustration(figure,mark) {
+        figure.dataset.section=item.id;
+        figure.dataset.block=mark;
         flow.append(figure);
         if (!fits()) {
           figure.remove();
@@ -506,27 +555,12 @@
         }
         start(item,mark);
       }
-      if (before) addIllustration(art,-.5);
-      lines.forEach((line,i) => {
-        if(line.kind==='break'){
-          if(flow.children.length>1||flow.firstChild?.tagName!=='HEADER')finish();
-        }else if(line.kind==='art'){
-          const figure=gallery({imageUrls:line.urls,imageMode:line.mode},line.caption||item.title,'inline-art');
-          const fraction=line.width/100;
-          figure.style.setProperty('--art-width',line.width+'%');
-          figure.style.setProperty('--art-height',Math.round(Math.min(height,Math.max(Math.min(slot,148),Math.min(slot,flow.clientWidth*fraction*.74)+36)))+'px');
-          if(line.caption)figure.append(el('div','caption',line.caption));
-          addIllustration(figure,i);
-        }else if(line.text.length)paragraph(item,line,i);
-        else if(line.raw==='')paragraph(item,{...line,text:' ',spans:[{start:0,end:1}]},i);
-      });
-      if (art && placement === 'after') addIllustration(art,imageMark);
-      if (art && separate) {
+      function addPlate(figure,mark,position) {
         finish();
-        const wide = placement === 'spread' && !single;
+        const wide = position === 'spread' && !single;
         if (wide && pages.length%2) pages.push(null);
-        start(item,imageMark);
-        flow.append(art);
+        start(item,mark);
+        flow.append(figure);
         const plate = active;
         finish();
         plate.node.classList.add('plate');
@@ -538,6 +572,27 @@
           pages.push(null);
         }
       }
+      if (before) addIllustration(art,-.5);
+      lines.forEach((line,i) => {
+        if(line.kind==='break'){
+          if(flow.children.length>1||flow.firstChild?.tagName!=='HEADER')finish();
+        }else if(line.kind==='art'){
+          const figure=gallery({imageUrls:line.urls,imageMode:line.mode},line.caption||item.title,line.placement||'inline-art');
+          if(line.caption)figure.append(el('div','caption',line.caption));
+          if(['page','spread'].includes(line.placement)){
+            addPlate(figure,i,line.placement);
+            return;
+          }
+          const fraction=line.width/100;
+          figure.style.setProperty('--art-width',line.width+'%');
+          figure.style.setProperty('--art-height',Math.round(Math.min(height,Math.max(Math.min(slot,148),Math.min(slot,flow.clientWidth*fraction*.74)+36)))+'px');
+          if(line.placement)figure.style.setProperty('--art-height',slot+'px');
+          addIllustration(figure,i);
+        }else if(line.text.length)paragraph(item,line,i);
+        else if(line.raw==='')paragraph(item,{...line,text:' ',spans:[{start:0,end:1}]},i);
+      });
+      if (art && placement === 'after') addIllustration(art,imageMark);
+      if (art && separate) addPlate(art,imageMark,placement);
     }
     finish();
     probe.remove();
@@ -647,6 +702,7 @@
     updateDirectory();
   };
   function refresh(mark = currentMark) {
+    if (!$('writer').hidden) return;
     single = narrow.matches || layout === 'single';
     document.body.classList.toggle('single',single);
     document.documentElement.style.setProperty('--body-size',fontSize+'px');
@@ -677,7 +733,8 @@
   $('smaller').onclick = () => setFont(-1);
   $('larger').onclick = () => setFont(1);
   document.addEventListener('keydown', event => {
-    if (!pages || event.altKey || event.ctrlKey || event.metaKey || event.target.tagName === 'INPUT') return;
+    if (!pages || event.altKey || event.ctrlKey || event.metaKey || event.target.matches('input,textarea,select') ||
+        (!$('writer').hidden && !$('viewer').open)) return;
     const direction = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
     if (!direction) return;
     if ($('viewer').open) changeImage(direction);
@@ -705,17 +762,103 @@
     const id = new URLSearchParams(location.hash.slice(1)).get('node');
     return byId.has(id) ? {id, paragraph:-1,offset:0} : null;
   }
+  // The editor receives a copy of a single section, including its original
+  // gallery. An edition never holds references to the note's layout or arrays.
+  function manuscript(id) {
+    if (id===coverId) return {title:book.title,subtitle:book.subtitle||'',players:book.players||'',
+      coverUrl:book.coverUrl||'',blocks:[]};
+    const {node:n,edit,title}=byId.get(id);
+    if(edit) return {title,blocks:BookWriter.clean(edit.blocks)};
+    const raw=String(n.note||'').replace(/\r\n?/g,'\n');
+    const blocks=L.blocks(raw,n.bookLayout,!!n.granDate);
+    const urls=L.remaining(imagesOf(n),n.bookLayout);
+    if(urls.length){
+      const placement=n.imagePlacement||'before';
+      const art={kind:'art',urls,mode:n.imageMode,width:n.imageWidth||100,placement};
+      if(['page','spread','after'].includes(placement)) blocks.push(art);
+      else blocks.unshift(art);
+    }
+    return {title,blocks:BookWriter.clean(blocks)};
+  }
+  function initWriter() {
+    const localPreview=new URLSearchParams(location.search).get('local')==='1';
+    const pending=()=>!demo && BookSync.pending();
+    let locked=!demo && !!(read('adventure-notes-gs-url')||read('dnd-gs-url')) &&
+      matchMedia('(pointer:coarse) and (max-width:900px)').matches;
+    const authorize=run=>{
+      if(!locked) return run();
+      AdventureUpload.authorize(()=>{locked=false;run();});
+    };
+    let timer;
+    function notify(message) {
+      clearTimeout(timer);
+      $('writer-notice').hidden=false;
+      $('writer-notice').querySelector('span').textContent=message;
+      $('writer-retry').hidden=!pending() || localPreview;
+      if(!pending())timer=setTimeout(()=>$('writer-notice').hidden=true,5000);
+    }
+    $('writer-dismiss').onclick=()=>$('writer-notice').hidden=true;
+    $('writer-retry').onclick=()=>authorize(async()=>{
+      $('writer-retry').disabled=true;
+      try {
+        const result=await BookSync.retry();
+        indexData(campaign);
+        refresh();
+        notify(result.message);
+      } catch(error){notify(error.message);}
+      finally {$('writer-retry').disabled=false;}
+    });
+    if(pending())notify(localPreview?'有書稿尚未同步，請在一般閱讀模式重試。':'此裝置有書稿尚未同步。');
+    function open(mark,direct=false) {
+      authorize(()=>{
+        $('writer-notice').hidden=true;
+        BookWriter.open({
+          coverId, demo, type, sections, manuscript, editFor, cover, gallery, reveal, illustration,
+          id:mark?.id||coverId, paragraph:mark?.paragraph, direct,
+          async persist(id,record) {
+            if(!demo)return BookSync.save(id,record);
+            editions[id]={...record,updatedAt:new Date().toISOString()};
+            return {message:'已變更範例，重新整理後還原。'};
+          },
+          close(id,paragraph,message) {
+            if(message){
+              indexData(campaign);
+              if(id===coverId)current=0;
+              refresh(id===coverId?null:{id,paragraph,offset:0});
+              notify(message);
+            }else{
+              refresh();
+              if(pending())notify('此裝置有書稿尚未同步。');
+            }
+            $('write').focus({preventScroll:true});
+          }
+        });
+      });
+    }
+    $('write').hidden=false;
+    $('write').onclick=()=>open(currentMark || pages[current+1]?.mark);
+    $('spread').addEventListener('dblclick',e=>{
+      if(e.target.closest('a,button'))return;
+      const part=e.target.closest('[data-section]');
+      if(part)open({id:part.dataset.section,paragraph:Number(part.dataset.block??-1)},true);
+      else if(e.target.closest('.cover'))open(null,true);
+    });
+  }
   async function start() {
     const data = await load();
     indexData(data);
     await document.fonts?.ready;
     refresh(linkedMark());
+    if(!draft)initWriter();
     let timer;
-    window.addEventListener('resize', () => {
+    const repaginate=() => {
       clearTimeout(timer);
       timer = setTimeout(() => refresh(),180);
-    });
+    };
+    window.addEventListener('resize',repaginate);
+    document.fonts?.addEventListener('loadingdone',repaginate);
     window.addEventListener('hashchange', () => {
+      if(!$('writer').hidden)return;
       const mark = linkedMark();
       if (mark) jump(mark);
     });

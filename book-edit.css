@@ -15,7 +15,7 @@
 .be-head{top:0;border-bottom:1px solid #ebdfce}
 .be-actions{bottom:0;border-top:1px solid #ebdfce}
 .be-actions:empty,.be-error:empty,.be-panel [hidden]{display:none}
-.be-head h3{font:600 19px 'Noto Serif TC',serif;color:#24473d}
+.be-head h3{font:600 19px var(--adventure-font);color:#24473d}
 .be-body{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:16px 18px}
 .be-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .be-body label{font-size:13px;min-width:0}

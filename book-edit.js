@@ -12,7 +12,6 @@ window.BookEdit=(()=>{
     const b=el('button',text,cls);b.type='button';b.onclick=action;return b;
   };
   const urls=field=>[...new Set(field.value.split(/\r?\n/).map(v=>v.trim()).filter(Boolean))];
-  const fonts={serif:'明體',sans:'黑體',kai:'楷體',rounded:'圓體'};
   const aligns={left:'靠左',justify:'左右對齊',center:'置中',right:'靠右'};
   function panel(title,extra=''){
     const dialog=el('dialog',null,'be-panel '+extra);
@@ -82,7 +81,7 @@ window.BookEdit=(()=>{
       }));
       const pick=(key,label,choices)=>select(fields,key,label,choices,current[key],true);
       const controls={
-        font:pick('font','字體',fonts),size:pick('size','字級',range(14,28,1,' px')),
+        size:pick('size','字級',range(14,28,1,' px')),
         align:pick('align','對齊方式',aligns),indent:pick('indent','首行縮排',range(0,2,.5,' 字')),
         lineHeight:pick('lineHeight','行距',{...range(1.3,2.4,.1,' 倍'),1.86:'1.86 倍'}),
         paragraphGap:pick('paragraphGap','段前間距',range(0,2,.1,' 字'))
@@ -169,7 +168,7 @@ window.BookEdit=(()=>{
       for(const entry of entries){
         const row=el('div',null,'be-row'),art=entry.kind==='art';
         const desc=entry.kind==='break'?'另起新頁':art?'插圖 '+entry.urls.length+' 張 '+entry.caption:
-          '段落排版 '+[fonts[entry.font],entry.size&&entry.size+'px',aligns[entry.align]].filter(Boolean).join(' ');
+          '段落排版 '+[entry.size&&entry.size+'px',aligns[entry.align]].filter(Boolean).join(' ');
         if(art){
           const img=el('img');img.alt='';img.loading='lazy';AdventureClues.showImage(img,entry.urls[0]);row.append(img);
         }
@@ -193,11 +192,14 @@ window.BookEdit=(()=>{
       const draft={...options.preview(),id:'draft',note:text,bookLayout:layout,imageUrls:urls(options.images),children:[]};
       const data=AdventureClues.read();
       frame.adventureDraft={book:options.book(),nodes:{draft},rootIds:['draft'],entities:data.entities,clues:data.clues};
-      frame.src='./book.html?draft=1#node=draft';
+      frame.src='./book.html?v=han1&draft=1#node=draft';
       body.append(frame);dialog.showModal();
     }
     bar.append(button('段落排版',()=>paragraphSettings(position().lines)),button('＋ 插入插圖',()=>artwork(position().start),'be-primary'),
       button('另起新頁',()=>add({at:position().start,kind:'break'})),button('試讀這則',preview),hint);
+    if(options.bookEdit&&!options.bookEdit.deleted){
+      bar.append(el('span','已在冒險書另存的章節，請直接在書中編輯。','be-tip'));
+    }
     drafts.set(input,node=>{
       sync();L.store(node,L.rebase(layout,text,node.note));
     });

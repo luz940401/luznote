@@ -17,9 +17,23 @@ window.AdventureClues = (() => {
     }
     return [...records.values()];
   }
+  // Page drafts (including resets) are versioned separately from cover and
+  // typography settings. A stale notes tab mustn't discard newer chapters.
+  function mergeEdits(...sources) {
+    const edits = Object.create(null);
+    for (const source of sources) {
+      if (!source || typeof source !== 'object' || Array.isArray(source)) continue;
+      for (const [id, edit] of Object.entries(source)) {
+        if (!edit || (!edit.deleted && !Array.isArray(edit.blocks))) continue;
+        if (!edits[id] || String(edit.updatedAt || '') > String(edits[id].updatedAt || '')) edits[id] = edit;
+      }
+    }
+    return edits;
+  }
   function latestBook(first, other) {
-    if (!other || typeof other !== 'object') return first || {};
-    return !first || String(other.updatedAt || '') > String(first.updatedAt || '') ? other : first;
+    const latest = !first || String(other?.updatedAt || '') > String(first.updatedAt || '') ? other : first;
+    if (!first?.edits && !other?.edits) return latest || {};
+    return {...latest, edits:mergeEdits(first?.edits, other?.edits)};
   }
   function preserve(data) {
     const local = read();
@@ -27,15 +41,15 @@ window.AdventureClues = (() => {
   }
   async function prepareSave(data, url) {
     const next = preserve(data);
-    // Retrieve just the latest handout collection before legacy full-document saves.
+    // Retrieve the latest handouts and book before legacy full-document saves.
     // Do not POST an old collection if the prerequisite read fails.
-    const response = await fetch(url,{signal:AbortSignal.timeout(15000)});
+    const response = await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(15000)});
     const result = await response.json();
     if (!result.ok) throw new Error(result.error || '無法確認最新線索資料，請重試同步');
     const cloud = result.data ? JSON.parse(result.data) : {};
     next.clues = merge(next.clues, cloud.clues);
-    next.book = latestBook(next.book, cloud.book);
     const local = read();
+    next.book = latestBook(latestBook(next.book, cloud.book), local.book);
     const cached = {...local, book:latestBook(local.book,next.book), clues:merge(next.clues,local.clues)};
     localStorage.setItem(key,JSON.stringify(cached));
     localStorage.setItem('dnd-v3',JSON.stringify(cached));
@@ -152,5 +166,5 @@ window.AdventureClues = (() => {
     node.imageUrls=[...new Set([url,...other].filter(Boolean))];
     node.imageUrl=node.imageUrls[0]||'';
   }
-  return {read, merge, preserve, prepareSave, media, image, showImage, itemUrl, original, safeUrl, replaceCover};
+  return {read, merge, mergeEdits, latestBook, preserve, prepareSave, media, image, showImage, itemUrl, original, safeUrl, replaceCover};
 })();

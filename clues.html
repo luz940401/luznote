@@ -4,9 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>冒險記錄｜線索收藏</title>
-<link rel="stylesheet" href="./clues.css?v=20260907-3">
-<script src="./adventure-shared.js?v=book1"></script>
-<link rel="stylesheet" href="./media-upload.css?v=book1">
+<link rel="stylesheet" href="./font-source.css?v=han1">
+<link rel="stylesheet" href="./clues.css?v=han1">
+<script src="./adventure-shared.js?v=han1"></script>
+<link rel="stylesheet" href="./media-upload.css?v=han1">
 <link rel="stylesheet" href="./image-fields.css?v=book1">
 <script defer src="./media-upload.js?v=book1"></script>
 <script src="./image-fields.js?v=book1"></script>
@@ -14,7 +15,7 @@
 <body>
 <header>
   <a class="brand" href="./index.html">冒險記錄 <span>線索收藏</span></a>
-  <nav aria-label="主要導覽"><a class="btn" href="./index.html">主筆記</a><a class="btn" href="./book.html">冒險書</a><a class="btn" href="./mindmap.html">心智圖</a><a class="btn" href="./slides.html">精彩回顧</a></nav>
+  <nav aria-label="主要導覽"><a class="btn" href="./index.html">主筆記</a><a class="btn" href="./book.html?v=han1">冒險書</a><a class="btn" href="./mindmap.html">心智圖</a><a class="btn" href="./slides.html">精彩回顧</a></nav>
   <button class="btn" id="sync-button">同步</button><button class="btn" id="mode-button" aria-pressed="false">整理收藏</button>
 </header>
 <main>
@@ -54,6 +55,6 @@
 <dialog id="lightbox" class="lightbox" aria-label="完整圖片"><button class="close" data-close="lightbox" aria-label="關閉完整圖片">×</button><p>可捲動查看完整圖片；手機可用瀏覽器手勢放大。</p><div class="page-controls"><button class="btn" id="full-prev">← 上一頁</button><span id="full-position" role="status"></span><button class="btn" id="full-next">下一頁 →</button></div><img id="full-image" alt=""><p id="full-error" hidden>這頁暫時無法載入，請切換其他頁面或開啟原圖。</p><a id="full-drive" class="btn" target="_blank" rel="noopener noreferrer">在 Google Drive 開啟這一頁 ↗</a></dialog>
 <dialog id="connection" aria-labelledby="connection-title"><form id="connection-form"><div class="dialog-head"><h2 id="connection-title">連結雲端</h2><button type="button" class="close" data-close="connection" aria-label="關閉">×</button></div><p class="form-hint">貼上與主筆記相同的 Google Apps Script Web App 網址。</p><label>Web App 網址<input id="url-input" type="url" required placeholder="https://script.google.com/macros/s/…/exec"></label><p id="connection-error" class="form-error" role="alert"></p><div class="dialog-actions"><button class="btn primary" type="submit">儲存並連線</button></div></form></dialog>
 <div class="toast" id="toast" role="status" hidden></div>
-<script src="./clues.js?v=book1"></script>
+<script src="./clues.js?v=han1"></script>
 </body>
 </html>

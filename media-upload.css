@@ -18,7 +18,7 @@ dialog.media-upload {
   background: var(--mu-paper);
   box-shadow: 0 18px 64px #21180d45;
   color: #3f3529;
-  font: 14px/1.55 system-ui, 'Noto Sans TC', sans-serif;
+  font: 14px/1.55 var(--adventure-font);
   text-align: left;
   overflow-wrap: anywhere;
 }
@@ -42,7 +42,7 @@ dialog.media-upload {
   white-space: nowrap;
   overflow: hidden;
 }
-.media-upload h2 { font: 600 22px/1.4 'Noto Serif TC', serif; color: #40372b; }
+.media-upload h2 { font: 600 22px/1.4 var(--adventure-font); color: #40372b; }
 .media-upload h3 { font-size: 14px; }
 .media-upload .mu-body {
   flex: 1 1 auto;

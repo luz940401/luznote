@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>冒險記錄</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;500;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./font-source.css?v=han1">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Noto Sans TC',sans-serif;background:#f0ede8;color:#1a1a1a;min-height:100vh}
+body{font-family:var(--adventure-font);background:#f0ede8;color:#1a1a1a;min-height:100vh}
 
 /* ── Header ── */
 header{
@@ -15,10 +15,10 @@ header{
   padding:12px 20px;display:flex;align-items:center;gap:8px;
   position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.06);
 }
-.logo{font-family:'Noto Serif TC',serif;font-size:17px;font-weight:500;color:#1a1a1a;flex:1;letter-spacing:.04em}
-.logo em{font-style:normal;color:#aaa;font-family:'Noto Sans TC',sans-serif;font-size:11px;font-weight:300;margin-left:8px}
+.logo{font-family:var(--adventure-font);font-size:17px;font-weight:500;color:#1a1a1a;flex:1;letter-spacing:.04em}
+.logo em{font-style:normal;color:#aaa;font-family:var(--adventure-font);font-size:11px;font-weight:300;margin-left:8px}
 .header-divider{width:1px;height:20px;background:#e8e3dc;margin:0 4px}
-.hbtn{padding:6px 13px;font-size:12px;border:1px solid #ddd;border-radius:6px;background:#fff;color:#555;cursor:pointer;transition:all .15s;font-family:'Noto Sans TC',sans-serif;white-space:nowrap}
+.hbtn{padding:6px 13px;font-size:12px;border:1px solid #ddd;border-radius:6px;background:#fff;color:#555;cursor:pointer;transition:all .15s;font-family:var(--adventure-font);white-space:nowrap}
 .hbtn:hover{border-color:#bbb;color:#222;background:#fafafa}
 .hbtn.red:hover{border-color:#e0a0a0;color:#c04040;background:#fff5f5}
 .hbtn.accent{border-color:#c0b8a8;color:#5a5040;background:#faf8f4}
@@ -82,16 +82,16 @@ main{width:100%;max-width:1440px;margin:0 auto;padding:24px 0 100px}
 .add-box{background:#fff;border:1px solid #e0dbd2;border-radius:12px;padding:18px;margin:0 16px 20px;box-shadow:0 1px 4px rgba(0,0,0,.04)}
 .add-box-title{font-size:11px;font-weight:500;color:#aaa;letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px}
 .add-row{display:flex;gap:8px;flex-wrap:wrap}
-.inp{background:#f7f5f2;border:1px solid #e0dbd4;border-radius:7px;color:#1a1a1a;font-family:'Noto Sans TC',sans-serif;font-size:14px;padding:9px 12px;outline:none;transition:border .15s,background .15s}
+.inp{background:#f7f5f2;border:1px solid #e0dbd4;border-radius:7px;color:#1a1a1a;font-family:var(--adventure-font);font-size:14px;padding:9px 12px;outline:none;transition:border .15s,background .15s}
 .inp:focus{border-color:#a09070;background:#fff}
 .inp::placeholder{color:#c0bbb0}
-.sel{background:#f7f5f2;border:1px solid #e0dbd4;border-radius:7px;color:#555;font-family:'Noto Sans TC',sans-serif;font-size:13px;padding:9px 10px;outline:none;cursor:pointer}
+.sel{background:#f7f5f2;border:1px solid #e0dbd4;border-radius:7px;color:#555;font-family:var(--adventure-font);font-size:13px;padding:9px 10px;outline:none;cursor:pointer}
 .sel:focus{border-color:#a09070}
 .swatches{display:flex;gap:5px;flex-wrap:wrap;margin:10px 0 0}
 .swatch{width:22px;height:22px;border-radius:50%;cursor:pointer;border:2px solid transparent;transition:transform .15s,border-color .15s;flex-shrink:0}
 .swatch:hover{transform:scale(1.15)}
 .swatch.on{border-color:#1a1a1a !important}
-.btn{padding:8px 18px;font-size:13px;font-family:'Noto Sans TC',sans-serif;border:1px solid #ddd;border-radius:7px;background:#fff;color:#333;cursor:pointer;transition:all .15s;white-space:nowrap}
+.btn{padding:8px 18px;font-size:13px;font-family:var(--adventure-font);border:1px solid #ddd;border-radius:7px;background:#fff;color:#333;cursor:pointer;transition:all .15s;white-space:nowrap}
 .btn:hover{background:#f5f5f5;border-color:#ccc}
 .btn.pri{background:#1a1a1a;color:#fff;border-color:#1a1a1a}
 .btn.pri:hover{background:#333}
@@ -108,7 +108,7 @@ main{width:100%;max-width:1440px;margin:0 auto;padding:24px 0 100px}
 .recent-panel{margin:0 16px 16px;background:#fff;border:1px solid #e0dbd2;border-radius:10px;padding:12px 14px;box-shadow:0 1px 4px rgba(0,0,0,.04)}
 .recent-head{display:flex;align-items:center;gap:8px;margin-bottom:8px;color:#888;font-size:12px;font-weight:600;letter-spacing:.06em}
 .recent-list{display:flex;flex-direction:column;gap:6px}
-.recent-item{display:flex;align-items:center;gap:8px;width:100%;border:1px solid #eee8df;background:#faf8f4;border-radius:7px;padding:8px 10px;text-align:left;cursor:pointer;font-family:'Noto Sans TC',sans-serif;color:#333}
+.recent-item{display:flex;align-items:center;gap:8px;width:100%;border:1px solid #eee8df;background:#faf8f4;border-radius:7px;padding:8px 10px;text-align:left;cursor:pointer;font-family:var(--adventure-font);color:#333}
 .recent-item:hover{background:#f5f0e8;border-color:#d8cfc2}
 .recent-title{font-size:13px;font-weight:600;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .recent-meta{font-size:11px;color:#999;white-space:nowrap}
@@ -168,7 +168,7 @@ main{width:100%;max-width:1440px;margin:0 auto;padding:24px 0 100px}
 .card-image-wrap.image-error .image-fallback{display:inline-flex}
 .note-gallery-controls{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:6px}.note-gallery-controls button{border:1px solid #d8d0c4;border-radius:6px;background:#fff;padding:4px 9px;color:#625545;cursor:pointer}.note-gallery-page{font-size:11px;color:#8b7d6b}.note-gallery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.note-gallery-grid .card-image-link{width:100%!important}.note-gallery-grid .card-image{max-height:220px}.note-gallery-urls{font-size:11px;color:#867661;margin-top:5px}.card-image-link.image-link-error{min-height:70px;display:flex;align-items:center;justify-content:center;color:#8b6d4e;font-size:12px;background:#f7f2e9;text-decoration:none}.card-image-link.image-link-error .card-image{display:none}.image-page-fallback{padding:10px}
 .note-lightbox{display:none;position:fixed;inset:0;z-index:260;background:rgba(18,15,11,.82);align-items:center;justify-content:center;padding:22px}.note-lightbox.open{display:flex}.note-lightbox-panel{width:min(1100px,96vw);max-height:94vh;background:#faf8f4;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px;box-shadow:0 18px 60px #0008}.note-lightbox-head{display:flex;align-items:center;gap:10px}.note-lightbox-title{font-weight:700;flex:1;overflow-wrap:anywhere}.note-lightbox-close{border:0;background:transparent;font-size:28px;color:#6b5b48;cursor:pointer}.note-lightbox-image-wrap{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;background:#eee8de;border-radius:8px;overflow:auto}.note-lightbox-image{display:block;max-width:100%;max-height:72vh;width:auto;height:auto;object-fit:contain}.note-lightbox-tools{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap}.note-lightbox-tools button{border:1px solid #d8d0c4;border-radius:7px;background:#fff;padding:7px 12px;color:#625545;cursor:pointer}.note-lightbox-tools button:disabled{opacity:.45}.note-lightbox-drive{font-size:12px;color:#6b583e;text-decoration:underline}
-.card-note{font-size:14px;color:#2a2a2a;line-height:1.9;white-space:pre-wrap;word-break:break-word;font-family:'Noto Sans TC',sans-serif;font-weight:400}
+.card-note{font-size:14px;color:#2a2a2a;line-height:1.9;white-space:pre-wrap;word-break:break-word;font-family:var(--adventure-font);font-weight:400}
 .card-note strong,.entity-note strong{font-weight:700}
 .mention-link{border:0;border-bottom:1px dotted #6a7f50;background:#f3f8e8;color:#405c24;border-radius:4px;padding:0 4px;font:inherit;cursor:pointer}
 .mention-link:hover{background:#e7f0d5;color:#213610}
@@ -185,7 +185,7 @@ main{width:100%;max-width:1440px;margin:0 auto;padding:24px 0 100px}
 .form-group{display:flex;flex-direction:column;flex:1;min-width:110px}
 .edit-form textarea{min-height:80px;resize:vertical;line-height:1.6}
 .rich-note-toolbar{display:flex;align-items:center;gap:5px;margin:0 0 5px}
-.rich-note-tool{width:31px;height:28px;border:1px solid #d8d0c4;border-radius:6px;background:#fff;color:#403a32;font:600 14px 'Noto Sans TC',sans-serif;cursor:pointer}
+.rich-note-tool{width:31px;height:28px;border:1px solid #d8d0c4;border-radius:6px;background:#fff;color:#403a32;font:600 14px var(--adventure-font);cursor:pointer}
 .rich-note-tool:hover{border-color:#a09070;background:#faf7f1}
 .rich-note-hint{font-size:11px;color:#aaa;margin-left:3px}
 .form-btns{display:flex;gap:6px}
@@ -197,18 +197,18 @@ main{width:100%;max-width:1440px;margin:0 auto;padding:24px 0 100px}
 .act.red:hover{border-color:#f0b0b0;color:#c04040;background:#fff5f5}
 .act.add:hover{border-color:#aad4aa;color:#3a8a3a;background:#f3fbf3}
 .empty{text-align:center;padding:56px 20px;color:#ccc;border:1px dashed #e0dbd0;border-radius:12px;background:#faf8f5}
-.empty strong{display:block;font-size:16px;color:#bbb;font-family:'Noto Serif TC',serif;margin-bottom:8px;font-weight:400}
+.empty strong{display:block;font-size:16px;color:#bbb;font-family:var(--adventure-font);margin-bottom:8px;font-weight:400}
 
 /* ── Modal ── */
 .modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:200;align-items:center;justify-content:center;padding:20px}
 .modal-bg.open{display:flex}
 .modal{background:#fff;border-radius:14px;padding:24px;width:100%;max-width:400px;border:1px solid #e8e3dc;box-shadow:0 8px 32px rgba(0,0,0,.12)}
-.modal h3{font-family:'Noto Serif TC',serif;font-size:17px;font-weight:400;margin-bottom:10px}
+.modal h3{font-family:var(--adventure-font);font-size:17px;font-weight:400;margin-bottom:10px}
 .modal p{font-size:13px;color:#777;line-height:1.7;margin-bottom:12px}
 .modal-btns{display:flex;gap:8px;justify-content:flex-end}
-.modal code{background:#f5f3ef;border:1px solid #e0dbd2;border-radius:5px;padding:2px 7px;font-size:12px;color:#5a4a30;font-family:monospace}
+.modal code{background:#f5f3ef;border:1px solid #e0dbd2;border-radius:5px;padding:2px 7px;font-size:12px;color:#5a4a30;font-family:var(--adventure-font)}
 .url-input-wrap{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
-.url-input-wrap input{font-size:12px;padding:8px 10px;border:1px solid #e0dbd2;border-radius:7px;outline:none;font-family:monospace;color:#333}
+.url-input-wrap input{font-size:12px;padding:8px 10px;border:1px solid #e0dbd2;border-radius:7px;outline:none;font-family:var(--adventure-font);color:#333}
 .url-input-wrap input:focus{border-color:#a09070}
 .modal ol{padding-left:18px;margin:8px 0 14px;color:#666;font-size:12px;line-height:2}
 .modal ol li{margin-bottom:2px}
@@ -219,7 +219,7 @@ main{width:100%;max-width:1440px;margin:0 auto;padding:24px 0 100px}
 
 /* ── Search bar ── */
 .search-wrap{position:relative;margin:0 16px 14px}
-.search-inp{width:100%;background:#fff;border:1px solid #e0dbd2;border-radius:10px;padding:10px 14px 10px 38px;font-size:14px;font-family:'Noto Sans TC',sans-serif;color:#1a1a1a;outline:none;transition:border .15s,box-shadow .15s;box-shadow:0 1px 4px rgba(0,0,0,.04)}
+.search-inp{width:100%;background:#fff;border:1px solid #e0dbd2;border-radius:10px;padding:10px 14px 10px 38px;font-size:14px;font-family:var(--adventure-font);color:#1a1a1a;outline:none;transition:border .15s,box-shadow .15s;box-shadow:0 1px 4px rgba(0,0,0,.04)}
 .search-inp:focus{border-color:#a09070;box-shadow:0 0 0 3px rgba(160,144,112,.1)}
 .search-inp::placeholder{color:#bbb}
 .search-icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:15px;color:#ccc;pointer-events:none}
@@ -241,7 +241,7 @@ main{width:100%;max-width:1440px;margin:0 auto;padding:24px 0 100px}
 #drag-ghost{
   position:fixed;z-index:9999;pointer-events:none;
   background:#fff;border:2px solid #7a9a6a;border-radius:10px;
-  padding:8px 14px;font-size:13px;font-family:'Noto Sans TC',sans-serif;
+  padding:8px 14px;font-size:13px;font-family:var(--adventure-font);
   color:#333;box-shadow:0 8px 24px rgba(0,0,0,.18);
   max-width:220px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   display:none;transform:translate(-10px,-50%);
@@ -290,7 +290,7 @@ body.mobile-cloud-reader #book-config,body:not(.mobile-cloud-reader) #unlock-edi
 #book-editor{margin:auto;border:1px solid #ded6c7;padding:0;background:#fffcf6;border-radius:15px;max-height:90vh;max-height:90dvh;width:min(910px,94vw);color:#38372e;overscroll-behavior:contain}
 #book-editor::backdrop{background:rgba(19,31,26,.57)}
 #book-settings{padding:23px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
-#book-settings h2{font:600 22px 'Noto Serif TC',serif;color:#213e33}
+#book-settings h2{font:600 22px var(--adventure-font);color:#213e33}
 #book-settings p{font-size:13px;line-height:1.7;color:#736a5c}
 #book-settings label{font-size:13px;display:block}
 #book-settings input,#book-settings select{margin-top:5px;font-size:15px;width:100%;min-width:0}
@@ -299,7 +299,7 @@ body.mobile-cloud-reader #book-config,body:not(.mobile-cloud-reader) #unlock-edi
 #book-error:empty{display:none}
 .binding-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 .binding-section{display:grid;align-content:start;gap:14px;min-width:0}
-.binding-section h3{font:600 17px 'Noto Serif TC',serif;color:#315749}
+.binding-section h3{font:600 17px var(--adventure-font);color:#315749}
 .binding-section+.binding-section{border-left:1px solid #ded6c7;padding-left:24px}
 .binding-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 15px}
 .binding-controls input[type=range]{display:block;accent-color:#315749;cursor:pointer;height:24px}
@@ -312,7 +312,7 @@ body.mobile-cloud-reader #book-config,body:not(.mobile-cloud-reader) #unlock-edi
 .binding-info{display:grid;grid-template-columns:32% 1fr;align-items:center;gap:18px}
 .binding-preview{aspect-ratio:5/7;border-radius:3px 8px 8px 3px;background:#234337;color:#f2da97;position:relative;display:grid;place-items:center;box-shadow:inset 5px 0 3px #0003,1px 3px 8px #382e2122;overflow:hidden}
 .binding-preview img{position:absolute;width:100%;height:100%;object-fit:contain}
-.binding-preview span{max-width:95%;font:600 17px 'Noto Serif TC',serif;overflow-wrap:anywhere;text-align:center;padding:10px}
+.binding-preview span{max-width:95%;font:600 17px var(--adventure-font);overflow-wrap:anywhere;text-align:center;padding:10px}
 .binding-text{display:grid;gap:10px;min-width:0}
 #book-buttons{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 @media(max-width:810px){
@@ -346,21 +346,21 @@ body.mobile-cloud-reader #book-config,body:not(.mobile-cloud-reader) #unlock-edi
   .note-gallery-controls button{width:42px;height:38px}
 }
 </style>
-<script src="./adventure-shared.js?v=book1"></script>
-<script src="./book-layout.js?v=layout1"></script>
-<link href="./book-edit.css?v=layout1" rel="stylesheet">
-<script src="./book-edit.js?v=layout1"></script>
-<link rel="stylesheet" href="./media-upload.css?v=book1">
+<script src="./adventure-shared.js?v=han1"></script>
+<script src="./book-layout.js?v=han1"></script>
+<link href="./book-edit.css?v=han1" rel="stylesheet">
+<script src="./book-edit.js?v=han1"></script>
+<link rel="stylesheet" href="./media-upload.css?v=han1">
 <link rel="stylesheet" href="./image-fields.css?v=book1">
 <script defer src="./media-upload.js?v=book1"></script>
 <script src="./image-fields.js?v=book1"></script>
-<link rel="stylesheet" href="./chapter-nav.css">
+<link rel="stylesheet" href="./chapter-nav.css?v=han1">
 </head>
 <body>
 
 <header>
   <div class="logo">冒險記錄 <em>DND 心智圖筆記</em></div>
-  <a class="book-open" href="./book.html" id="book-open"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20"/></svg>冒險書</a>
+  <a class="book-open" href="./book.html?v=han1" id="book-open"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20"/></svg>冒險書</a>
   <div class="sync-status no-url" id="sync-status" onclick="openUrlModal()" title="點擊設定雲端連結">
     <div class="sync-dot"></div>
     <span id="sync-text">未連結雲端</span>
@@ -483,7 +483,7 @@ body.mobile-cloud-reader #book-config,body:not(.mobile-cloud-reader) #unlock-edi
 <div class="modal-bg" id="clr-modal">
   <div class="modal">
     <h3>清除所有資料？</h3>
-    <p>這將刪除所有節點記錄，無法復原。建議先匯出備份。</p>
+    <p>這將清除所有筆記節點與對應的冒險書章節書稿，保留書籍設定和封面。建議先匯出備份。</p>
     <div class="modal-btns">
       <button class="btn ghost" onclick="document.getElementById('clr-modal').classList.remove('open')">取消</button>
       <button class="btn" style="border-color:#f0b0b0;color:#c04040" onclick="clearAll()">確認清除</button>
@@ -609,7 +609,7 @@ body.mobile-cloud-reader #book-config,body:not(.mobile-cloud-reader) #unlock-edi
           <label>封面插圖（選填）<input class="inp" id="book-cover" placeholder="貼上 Google Drive 連結，或從下方選圖"></label>
           <div id="book-buttons"><button class="hbtn" id="book-remove" type="button">移除封面圖</button></div>
         </div>
-        <p>主線自動成章，子節點會列在目錄裡。要在內文中加入插圖，請編輯該則筆記。</p>
+        <p>主線自動成章，子節點會列在目錄裡。打開冒險書就能直接修改內文、插入圖片，原始筆記會保留。</p>
       </section>
       <section class="binding-section" aria-labelledby="binding-type-label">
         <div class="binding-head">
@@ -617,10 +617,7 @@ body.mobile-cloud-reader #book-config,body:not(.mobile-cloud-reader) #unlock-edi
           <button class="hbtn" type="button" id="book-reset-type">還原預設排版</button>
         </div>
         <div class="binding-controls" id="book-typography">
-          <label>字體<select id="book-font" class="sel">
-            <option value="serif">明體</option><option value="sans">黑體</option>
-            <option value="kai">楷體</option><option value="rounded">圓體</option>
-          </select></label>
+          <label>字體<input class="inp" value="思源黑體" readonly></label>
           <label>對齊方式<select id="book-align" class="sel">
             <option value="justify">左右對齊</option><option value="left">靠左</option>
             <option value="center">置中</option><option value="right">靠右</option>
@@ -638,11 +635,11 @@ body.mobile-cloud-reader #book-config,body:not(.mobile-cloud-reader) #unlock-edi
           <p>黃昏時，我們終於走出森林，來到石橋旁。</p>
           <p>對岸亮起一盞燈。</p>
         </div>
-        <p>玩家可自行放大或縮小文字。若裝置缺少指定字體，瀏覽器會使用替代字體。</p>
+        <p>玩家可在閱讀時自行放大或縮小文字。</p>
       </section>
     </div>
     <p id="book-error" role="alert"></p>
-    <div class="binding-head binding-save"><a href="./book.html?local=1" target="_blank" rel="noopener">預覽已儲存的版本 ↗</a><button class="btn pri">儲存冒險書設定</button></div>
+    <div class="binding-head binding-save"><a href="./book.html?v=han1&amp;local=1" target="_blank" rel="noopener">預覽已儲存的版本 ↗</a><button class="btn pri">儲存冒險書設定</button></div>
   </form>
 </dialog>
 
@@ -1239,7 +1236,11 @@ function confirmDelete(){
 }
 
 function clearAll(){
-  makeBackup('清除所有資料前自動備份');
+  if(!makeBackup('清除所有資料前自動備份')){
+    alert('無法建立備份，尚未清除資料。請先匯出檔案並確認瀏覽器儲存空間。');
+    return;
+  }
+  book=replaceBookChapters();
   nodes={};rootIds=[];nextId=1;editingId=null;addingChildOf=null;
   save();document.getElementById('clr-modal').classList.remove('open');render();
 }
@@ -1266,6 +1267,30 @@ function openAllNotesForInitialView(){
 function currentData(){
   entities=mergeEntityLists(loadStoredEntities(),entities);
   return AdventureClues.preserve({appVersion:APP_VERSION,nodes,rootIds,nextId,entities,slides,clues,book,updatedAt:dataUpdatedAt||nowIso()});
+}
+// Clearing or replacing a campaign can reuse n1, n2, etc. Mark removed editions
+// so a stale tab cannot attach an old manuscript to a new chapter with that ID.
+function replaceBookChapters(snapshot){
+  const current=currentData().book;
+  const edits=AdventureClues.mergeEdits(snapshot?.edits);
+  const previous=current.edits||{};
+  const latest=Object.values(previous).reduce((t,e)=>Math.max(t,Date.parse(e?.updatedAt)||0),Date.parse(current.updatedAt)||0);
+  const updatedAt=new Date(Math.max(Date.now(),latest+1)).toISOString();
+  for(const id of Object.keys(previous)){
+    if(!edits[id])edits[id]={deleted:true,updatedAt};
+  }
+  if(!snapshot){
+    if(previous.__cover__)edits.__cover__=previous.__cover__;
+    return {...current,edits};
+  }
+  const front=edits.__cover__;
+  const usesCover=front&&!front.deleted&&String(front.updatedAt||'')>String(snapshot.updatedAt||'');
+  for(const id of Object.keys(edits)){
+    edits[id]={...edits[id],updatedAt};
+  }
+  // Restoring settings must preserve which cover was active in the backup.
+  if(usesCover)edits.__cover__.updatedAt=new Date(Date.parse(updatedAt)+1).toISOString();
+  return {...snapshot,edits,updatedAt};
 }
 function validateData(d){
   if(!d || typeof d!=='object')throw new Error('資料不是有效的 JSON 物件');
@@ -1296,6 +1321,7 @@ function makeBackup(reason){
     localStorage.setItem(key,JSON.stringify({reason,created:new Date().toISOString(),data:currentData()}));
     const keys=Object.keys(localStorage).filter(k=>k.startsWith(BACKUP_PREFIX)).sort();
     while(keys.length>8)localStorage.removeItem(keys.shift());
+    return true;
   }catch(e){
     console.warn('備份失敗',e);
   }
@@ -1317,7 +1343,7 @@ function importData(e){
       const d=validateData(JSON.parse(ev.target.result));
       makeBackup('匯入前自動備份');
       nodes=d.nodes;rootIds=d.rootIds;nextId=d.nextId;entities=d.entities;slides=d.slides;clues=d.clues;
-      book={...d.book,updatedAt:nowIso()};
+      book=replaceBookChapters(d.book);
       dataUpdatedAt=d.updatedAt||nowIso();
       saveEntities();
       ensureDataIntegrity();
@@ -1372,7 +1398,7 @@ function restoreBackup(key){
     const d=validateData(raw.data||raw);
     makeBackup('還原前自動備份');
     nodes=d.nodes;rootIds=d.rootIds;nextId=d.nextId;entities=d.entities;slides=d.slides;clues=d.clues;
-    book={...d.book,updatedAt:nowIso()};
+    book=replaceBookChapters(d.book);
     dataUpdatedAt=d.updatedAt||nowIso();
     ensureDataIntegrity();
     save();
@@ -2212,7 +2238,7 @@ function initBookSettings(){
   const img=get('book-cover-preview'), state=get('cover-state');
   const sample=get('book-sample');
   const fields={
-    font:get('book-font'),align:get('book-align'),size:get('book-size'),
+    align:get('book-align'),size:get('book-size'),
     lineHeight:get('book-line-height'),paragraphGap:get('book-gap'),indent:get('book-indent')
   };
   const units={size:' px',lineHeight:' 倍',paragraphGap:' 字',indent:' 字'};
@@ -2256,10 +2282,12 @@ function initBookSettings(){
   }
   get('book-config').onclick=()=>{
     const current=currentData().book;
-    title.value=current.title||'';
-    get('book-subtitle').value=current.subtitle||'';
-    get('book-players').value=current.players||'';
-    cover.value=current.coverUrl||'';
+    const edit=current.edits?.__cover__;
+    const front=edit&&!edit.deleted&&String(edit.updatedAt||'')>String(current.updatedAt||'') ? edit : current;
+    title.value=front.title||'';
+    get('book-subtitle').value=front.subtitle||'';
+    get('book-players').value=front.players||'';
+    cover.value=front.coverUrl||'';
     setTypography(current.typography);
     get('book-error').textContent='';
     preview();dialog.showModal();dialog.scrollTop=0;
@@ -2316,6 +2344,7 @@ function bindNoteImages(prefix,id){
   const field=part=>document.getElementById(prefix+'-'+part+'-'+id);
   BookEdit.attach(field('n'),{
     layout:child?null:nodes[id]?.bookLayout,
+    bookEdit:child?null:currentData().book.edits?.[id],
     images:field('img'),
     target:()=>AdventureFields.noteTarget(nodes,id,field('t').value,child),
     book:()=>currentData().book,
@@ -2751,8 +2780,8 @@ async function init() {
     link.setAttribute('aria-busy','true');
     const ok=await doCloudSave();
     link.removeAttribute('aria-busy');
-    if(ok&&!hasUnsyncedChanges())location.assign('./book.html');
-    else if(confirm('尚未完成雲端同步，是否先閱讀本機版本？'))location.assign('./book.html?local=1');
+    if(ok&&!hasUnsyncedChanges())location.assign('./book.html?v=han1');
+    else if(confirm('尚未完成雲端同步，是否先閱讀本機版本？'))location.assign('./book.html?v=han1&local=1');
   });
   document.getElementById('qe-type').addEventListener('change',toggleQuickCustomType);
   enableMobileCloudReader();

@@ -1,6 +1,6 @@
 :root{--chapter-header:64px}
 .chapter-toggle{border:1px solid #d8d0c4;border-radius:7px;padding:7px 11px;background:white;color:#51483d;cursor:pointer;font:inherit;font-size:13px;white-space:nowrap}
-.chapter-nav{position:fixed;top:var(--chapter-header);bottom:0;left:0;width:252px;padding:20px 12px;background:#faf8f4;border-right:1px solid #ded7cc;overflow:auto;z-index:90;font-family:'Noto Sans TC',sans-serif}
+.chapter-nav{position:fixed;top:var(--chapter-header);bottom:0;left:0;width:252px;padding:20px 12px;background:#faf8f4;border-right:1px solid #ded7cc;overflow:auto;z-index:90;font-family:var(--adventure-font)}
 .chapter-head{display:flex;align-items:center;justify-content:space-between;padding:0 7px 12px;font-weight:700;color:#51483d}
 .chapter-close{background:none;border:0;font-size:22px;cursor:pointer;color:#756855}
 .chapter-search{width:100%;padding:9px;border:1px solid #ddd4c7;border-radius:7px;margin-bottom:12px;font:inherit;font-size:13px}

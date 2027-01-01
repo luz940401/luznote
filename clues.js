@@ -112,7 +112,7 @@
     const index=opened.indexOf(id);$('previous').disabled=index<=0;$('next').disabled=index<0||index>=opened.length-1;$('view-position').textContent=`${index+1} / ${opened.length}`;
     if(!$('viewer').open)open('viewer');else $('viewer').scrollTop=0;
   }
-  async function cloudRead(){const response=await fetch(gsUrl,{signal:AbortSignal.timeout(15000)});const result=await response.json();if(!result.ok)throw new Error(result.error||'讀取失敗');return result.data?JSON.parse(result.data):{};}
+  async function cloudRead(){const response=await fetch(gsUrl,{cache:'no-store',signal:AbortSignal.timeout(15000)});const result=await response.json();if(!result.ok)throw new Error(result.error||'讀取失敗');return result.data?JSON.parse(result.data):{};}
   async function refresh(){
     if(busy)return;
     app=store.read();render();
@@ -123,7 +123,7 @@
     try{const cloud=await cloudRead();
       // A different tab may have saved while this request was pending.
       if(localStorage.getItem(DIRTY)==='1'){app=store.read();status('本機有新的變更，請先回主筆記同步',true);}
-      else{app={...cloud,clues:store.merge(cloud.clues,store.read().clues)};persist(app);status('已同步 · '+new Date().toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'}));}
+      else{app=store.preserve(cloud);persist(app);status('已同步 · '+new Date().toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'}));}
       render();
     }catch(e){status('雲端讀取失敗 · 顯示本機收藏',true);}finally{busy=false;}
   }
@@ -143,7 +143,8 @@
       const result=await response.json();if(!result.ok)throw new Error(result.error||'保存失敗');
       const outstanding=pending().filter(c=>!sent.some(item=>item.id===c.id&&item.updatedAt===c.updatedAt));
       localStorage.setItem(PENDING,JSON.stringify(outstanding));
-      app={...store.read(),clues:store.merge(next.clues,store.read().clues)};persist(app);
+      const local=store.read();
+      app={...local,book:store.latestBook(local.book,next.book),clues:store.merge(next.clues,local.clues)};persist(app);
       status(outstanding.length?'已同步 · 還有新收藏等待同步':'已同步 · 玩家重新整理即可看到');return true;
     }catch{status('已保存在本機 · 雲端同步失敗，請按「同步」重試',true);return false;}
     finally{busy=false;$('save-button').disabled=false;}

@@ -1,20 +1,15 @@
 /* Keep the original note plain. Positions use the same offsets as textarea.selectionStart. */
 window.AdventureLayout=(()=>{
   'use strict';
-  const fonts={
-    serif:'"Songti TC","Noto Serif TC","PMingLiU",Georgia,serif',
-    sans:'"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif',
-    kai:'"BiauKai","DFKai-SB","標楷體","Kaiti TC","KaiTi",cursive,serif',
-    rounded:'"Yuanti TC","YouYuan","圓體-繁","jf open 粉圓",ui-rounded,"PingFang TC","Microsoft JhengHei",sans-serif'
-  };
-  const defaults={font:'serif',size:18,lineHeight:1.86,paragraphGap:.5,indent:0,align:'justify'};
+  // A single face for the entire book, including notes with older font overrides.
+  const fonts={sans:'var(--adventure-font)'};
+  const defaults={font:'sans',size:18,lineHeight:1.86,paragraphGap:.5,indent:0,align:'justify'};
   const limits={size:[14,28],lineHeight:[1.3,2.4],paragraphGap:[0,2],indent:[0,2]};
   const clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
   const list=value=>Array.isArray(value)?value:[];
   function valid(raw){
     const result={};
     if(!raw)return result;
-    if(Object.hasOwn(fonts,raw.font))result.font=raw.font;
     if(['justify','left','center','right'].includes(raw.align))result.align=raw.align;
     for(const [key,range] of Object.entries(limits)){
       if(raw[key]!==''&&raw[key]!=null&&Number.isFinite(+raw[key]))result[key]=clamp(+raw[key],...range);

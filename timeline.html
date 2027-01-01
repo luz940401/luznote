@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>格蘭歷時間線大綱</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;500;700&family=Noto+Sans+TC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./font-source.css?v=han1">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Noto Sans TC',sans-serif;background:#f0ede8;color:#1a1a1a;min-height:100vh}
+body{font-family:var(--adventure-font);background:#f0ede8;color:#1a1a1a;min-height:100vh}
 header{background:#fff;border-bottom:2px solid #e0dbd2;padding:12px 20px;display:flex;align-items:center;gap:8px;position:sticky;top:0;z-index:20;box-shadow:0 2px 8px rgba(0,0,0,.06)}
-.logo{font-family:'Noto Serif TC',serif;font-size:17px;font-weight:500;color:#1a1a1a;flex:1;letter-spacing:.04em}
-.logo em{font-style:normal;color:#aaa;font-family:'Noto Sans TC',sans-serif;font-size:11px;font-weight:300;margin-left:8px}
-.hbtn{padding:7px 13px;font-size:12px;border:1px solid #ddd;border-radius:6px;background:#fff;color:#555;cursor:pointer;transition:all .15s;font-family:'Noto Sans TC',sans-serif;white-space:nowrap;text-decoration:none}
+.logo{font-family:var(--adventure-font);font-size:17px;font-weight:500;color:#1a1a1a;flex:1;letter-spacing:.04em}
+.logo em{font-style:normal;color:#aaa;font-family:var(--adventure-font);font-size:11px;font-weight:300;margin-left:8px}
+.hbtn{padding:7px 13px;font-size:12px;border:1px solid #ddd;border-radius:6px;background:#fff;color:#555;cursor:pointer;transition:all .15s;font-family:var(--adventure-font);white-space:nowrap;text-decoration:none}
 .hbtn:hover{border-color:#bbb;color:#222;background:#fafafa}
 .hbtn.accent{border-color:#c0b8a8;color:#5a5040;background:#faf8f4}
 .page{width:100%;max-width:1440px;margin:0 auto;padding:22px clamp(12px,2vw,28px) 80px;display:grid;grid-template-columns:210px minmax(0,1fr);gap:20px}
@@ -21,12 +21,12 @@ header{background:#fff;border-bottom:2px solid #e0dbd2;padding:12px 20px;display
 .year-link:hover{background:#faf6ee}
 .year-link span:last-child{color:#a79b8a;font-size:12px}
 .toolbar{background:#fff;border:1px solid #e0dbd2;border-radius:10px;padding:13px 14px;margin-bottom:14px;box-shadow:0 1px 4px rgba(0,0,0,.04);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.search{flex:1;min-width:180px;background:#f7f5f2;border:1px solid #e0dbd4;border-radius:7px;color:#1a1a1a;font-family:'Noto Sans TC',sans-serif;font-size:14px;padding:9px 12px;outline:none}
+.search{flex:1;min-width:180px;background:#f7f5f2;border:1px solid #e0dbd4;border-radius:7px;color:#1a1a1a;font-family:var(--adventure-font);font-size:14px;padding:9px 12px;outline:none}
 .search:focus{border-color:#a09070;background:#fff}
 .count{font-size:12px;color:#8c8276}
 .year-section{position:relative;margin-bottom:24px}
 .year-head{display:flex;align-items:flex-end;gap:10px;margin:0 0 10px}
-.year-head h2{font-family:'Noto Serif TC',serif;font-size:24px;font-weight:500;line-height:1;color:#2a251d}
+.year-head h2{font-family:var(--adventure-font);font-size:24px;font-weight:500;line-height:1;color:#2a251d}
 .year-head span{font-size:12px;color:#998e80}
 .timeline-tree{position:relative;display:flex;flex-direction:column;gap:8px}
 .timeline-tree::before{content:'';position:absolute;left:17px;top:0;bottom:0;width:1px;background:#d8d0c5}
@@ -47,7 +47,7 @@ header{background:#fff;border-bottom:2px solid #e0dbd2;padding:12px 20px;display
 .link{font-size:12px;color:#5a5040;text-decoration:none;border:1px solid #ddd3c6;background:#faf8f4;border-radius:6px;padding:5px 10px}
 .link:hover{background:#f3eee5;border-color:#c4b8a8}
 .empty{background:#fff;border:1px dashed #d8d0c5;border-radius:12px;padding:44px 20px;text-align:center;color:#aaa}
-.empty strong{display:block;font-family:'Noto Serif TC',serif;font-size:18px;font-weight:400;color:#999;margin-bottom:8px}
+.empty strong{display:block;font-family:var(--adventure-font);font-size:18px;font-weight:400;color:#999;margin-bottom:8px}
 .hidden{display:none}
 @media(max-width:900px){
   header{flex-wrap:wrap;padding:10px 12px}
