@@ -99,5 +99,50 @@ window.AdventureLayout=(()=>{
     const used=new Set(list(layout?.inserts).flatMap(i=>list(i?.urls)).map(AdventureClues.original));
     return urls.filter(url=>!used.has(AdventureClues.original(url)));
   }
-  return {fonts,typography,setType,lineStart,normalize,rebase,store,setNote,blocks,remaining};
+  // Store visible text and UTF-16 intervals, never HTML from a browser or a
+  // clipboard. Older [b] and [u] markup can span paragraphs and illustrations.
+  function decode(raw,state={}) {
+    let text='';
+    const marks=[];
+    for (const part of String(raw??'').split(/(\[\/?[bu]\])/gi)) {
+      if (/^\[\/?b\]$/i.test(part)) state.bold=part[1]!=='/';
+      else if (/^\[\/?u\]$/i.test(part)) state.underline=part[1]!=='/';
+      else if(part){
+        const start=text.length;
+        text+=part;
+        if(state.bold||state.underline)marks.push({start,end:text.length,bold:!!state.bold,underline:!!state.underline});
+      }
+    }
+    return {raw:text,marks};
+  }
+  function runs(block,start=0,end=block.raw.length){
+    const out=[];
+    let pos=start;
+    function add(a,b,style={}){
+      if(b>a)out.push({raw:block.raw.slice(a,b),bold:!!style.bold,underline:!!style.underline});
+    }
+    for(const m of block.marks||[]){
+      if(!m||!Number.isInteger(m.start)||!Number.isInteger(m.end)||m.end<=pos)continue;
+      if(m.start>=end)break;
+      add(pos,m.start);
+      add(Math.max(pos,m.start),Math.min(m.end,end),m);
+      pos=Math.max(pos,m.end);
+    }
+    add(pos,end);
+    return out;
+  }
+  function join(parts){
+    const clean={raw:'',marks:[]};
+    for(const {raw,bold,underline} of parts){
+      if(!raw)continue;
+      const start=clean.raw.length;
+      clean.raw+=raw;
+      if(!bold&&!underline)continue;
+      const prev=clean.marks.at(-1);
+      if(prev && prev.end===start && prev.bold===!!bold && prev.underline===!!underline)prev.end=clean.raw.length;
+      else clean.marks.push({start,end:clean.raw.length,bold:!!bold,underline:!!underline});
+    }
+    return clean;
+  }
+  return {valid,decode,runs,join,fonts,typography,setType,lineStart,normalize,rebase,store,setNote,blocks,remaining};
 })();

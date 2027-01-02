@@ -192,7 +192,7 @@ window.BookEdit=(()=>{
       const draft={...options.preview(),id:'draft',note:text,bookLayout:layout,imageUrls:urls(options.images),children:[]};
       const data=AdventureClues.read();
       frame.adventureDraft={book:options.book(),nodes:{draft},rootIds:['draft'],entities:data.entities,clues:data.clues};
-      frame.src='./book.html?v=han1&draft=1#node=draft';
+      frame.src='./book.html?v=folio2&draft=1#node=draft';
       body.append(frame);dialog.showModal();
     }
     bar.append(button('段落排版',()=>paragraphSettings(position().lines)),button('＋ 插入插圖',()=>artwork(position().start),'be-primary'),

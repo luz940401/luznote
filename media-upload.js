@@ -479,6 +479,9 @@ window.AdventureUpload = (() => {
     document.body.append(dialog);
     dialog.showModal();
     render();
+    // A paste or drop on a book page only preselects the files. The same
+    // verification, preview and explicit upload action still apply.
+    if (!settingsOnly && options.files?.length) addFiles(Array.from(options.files));
   }
 
   return {

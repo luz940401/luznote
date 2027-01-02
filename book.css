@@ -9,7 +9,7 @@
   --red:#8f392a;
   --ui:#304640;
   --body-size:18px;
-  --margin:clamp(20px,3.3vw,48px);
+  --margin:clamp(24px,3.45vw,52px);
   --height:clamp(470px,calc(100vh - 166px),920px);
   --height:clamp(470px,calc(100dvh - 166px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),920px);
   --width:min(1230px,calc(var(--height)*1.57));
@@ -164,7 +164,15 @@ button:disabled {opacity:.4;cursor:default}
 .running::before,.running::after {content:"";height:1px;background:var(--rule);flex:1}
 .paper footer {font:italic 16px var(--adventure-font);margin-top:clamp(8px,1.8vh,18px)}
 .paper footer::before,.paper footer::after {content:"✧";color:#ae9165;font:13px var(--adventure-font)}
-.flow {flex:1 1 0;min-height:0;overflow:auto;scrollbar-width:thin;display:flow-root}
+.flow {flex:1 1 0;min-height:0;overflow:hidden;display:flow-root;line-break:strict;word-break:normal}
+.toc .flow {overflow:auto;scrollbar-width:thin}
+.prose {hanging-punctuation:allow-end;text-wrap:pretty}
+.paper {background-color:var(--paper)}
+#spread>.paper:not(.toc,.wide)::before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.26;
+  background:repeating-linear-gradient(6deg,transparent 0 4px,#b8995c0e 4px 5px)
+}
+#spread>.paper:not(.wide,.end) footer {letter-spacing:.08em}
 .flow>header {display:flow-root;clear:both;padding-bottom:.8em}
 .flow>header:not(:first-child) {padding-top:1.15em}
 .flow h2,.flow h3 {line-height:1.46;margin:0;letter-spacing:.075em;text-wrap:balance}
@@ -289,3 +297,11 @@ dialog h2 {margin:0;font-size:22px;line-height:1.4;letter-spacing:.075em}
   .flow h2 {font-size:23px}
   .ribbon {height:32px;padding-top:3px}
 }
+
+.toc-search {padding:12px 20px 0}
+#toc-search {cursor:text;font-size:16px;border:1px solid var(--rule);background:#fffdf7;padding:9px 12px;width:100%;border-radius:6px}
+.toc-result {margin-block:5px;padding:6px 0;overflow-wrap:anywhere}
+.toc-result small {display:block;color:var(--red);margin-bottom:3px}
+.toc-result mark {background:#f5dda1;color:var(--ink)}
+.toc-result div {min-width:0}
+.toc-result span {min-width:10px}

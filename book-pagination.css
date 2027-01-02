@@ -1,0 +1,53 @@
+/* Reading and composing share these metrics, including the invisible page probe. */
+.paper:not(.toc) .flow {overflow:clip;display:flow-root}
+.flow :is(.prose,.book-title,.caption) {
+  line-break:strict;word-break:normal;overflow-wrap:anywhere;
+  font-kerning:normal;hanging-punctuation:allow-end;
+}
+.flow .prose {min-height:1lh;white-space:pre-wrap}
+.flow .prose[data-carry] {text-indent:0;margin-block-start:0}
+.flow .book-heading,.flow .book-subheading {
+  font-weight:700;letter-spacing:.055em;color:var(--cloth);
+  margin-block:var(--paragraph-gap,1em) .32em;padding:0;
+}
+.flow .book-heading {color:#4e3623}
+.flow .book-subheading:before {content:none}
+.flow .book-dialogue {
+  margin-inline:.68em;padding-inline-start:.8em;
+  border-inline-start:2px solid #a67947;color:#513827;
+}
+.flow .prose+.book-dialogue,.flow .book-dialogue+.prose {margin-block-start:max(.68em,var(--paragraph-gap,.5em))}
+.flow .prose:first-child {margin-block-start:0}
+.flow .book-divider {
+  text-align:center;display:flex;align-items:center;justify-content:center;gap:12px;
+  clear:both;color:#a07948;line-height:1.4;padding:10px 0;user-select:none;
+}
+.book-divider:before {content:"✧　✦　✧";letter-spacing:.1em}
+.flow .book-break {display:block;position:relative;height:0;line-height:0;clear:both}
+.flow .gallery {
+  clear:both;width:var(--art-width);height:auto;padding:8px 0;
+  margin-inline:auto;position:relative;break-inside:avoid;
+}
+.flow .gallery.left {margin-inline-start:0}
+.flow .gallery.right {margin-inline-end:0}
+.flow .gallery.wrap {float:right;margin-inline:4% 0}
+.flow .gallery .images {flex:none;height:var(--art-height);width:100%}
+.flow .gallery .caption {
+  width:100%;margin:5px 0 0;max-height:none;overflow:visible;text-align:center;
+  color:var(--soft);font:var(--cap-size,14px)/1.45 var(--adventure-font);
+}
+.flow .caption:empty {margin-top:0}
+.flow .gallery .gallery-controls {flex:none;align-self:center;white-space:nowrap;gap:3px}
+.flow .gallery .gallery-controls output {min-width:0}
+.flow .gallery .gallery-controls button {width:30px;height:34px}
+.paper.plate .flow {display:flex;flex-direction:column;justify-content:center}
+.paper.plate .gallery {flex:none;padding:0}
+.paper.wide .flow {position:relative}
+.flow .book-title {white-space:pre-wrap}
+.flow .book-title:empty {min-height:1lh}
+.flow header[data-carry] {padding-top:0}
+.flow header[data-carry] h3::before {content:none}
+.entry>em {flex:none}
+.entry {overflow-wrap:anywhere}
+.entry.child {padding-inline-start:min(20%,var(--indent))}
+.toc .flow {overscroll-behavior:contain}

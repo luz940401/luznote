@@ -347,9 +347,9 @@ body.mobile-cloud-reader #book-config,body:not(.mobile-cloud-reader) #unlock-edi
 }
 </style>
 <script src="./adventure-shared.js?v=han1"></script>
-<script src="./book-layout.js?v=han1"></script>
+<script src="./book-layout.js?v=folio2"></script>
 <link href="./book-edit.css?v=han1" rel="stylesheet">
-<script src="./book-edit.js?v=han1"></script>
+<script src="./book-edit.js?v=folio2"></script>
 <link rel="stylesheet" href="./media-upload.css?v=han1">
 <link rel="stylesheet" href="./image-fields.css?v=book1">
 <script defer src="./media-upload.js?v=book1"></script>
@@ -360,7 +360,7 @@ body.mobile-cloud-reader #book-config,body:not(.mobile-cloud-reader) #unlock-edi
 
 <header>
   <div class="logo">冒險記錄 <em>DND 心智圖筆記</em></div>
-  <a class="book-open" href="./book.html?v=han1" id="book-open"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20"/></svg>冒險書</a>
+  <a class="book-open" href="./book.html?v=folio2" id="book-open"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20"/></svg>冒險書</a>
   <div class="sync-status no-url" id="sync-status" onclick="openUrlModal()" title="點擊設定雲端連結">
     <div class="sync-dot"></div>
     <span id="sync-text">未連結雲端</span>
@@ -639,7 +639,7 @@ body.mobile-cloud-reader #book-config,body:not(.mobile-cloud-reader) #unlock-edi
       </section>
     </div>
     <p id="book-error" role="alert"></p>
-    <div class="binding-head binding-save"><a href="./book.html?v=han1&amp;local=1" target="_blank" rel="noopener">預覽已儲存的版本 ↗</a><button class="btn pri">儲存冒險書設定</button></div>
+    <div class="binding-head binding-save"><a href="./book.html?v=folio2&amp;local=1" target="_blank" rel="noopener">預覽已儲存的版本 ↗</a><button class="btn pri">儲存冒險書設定</button></div>
   </form>
 </dialog>
 
@@ -2288,7 +2288,7 @@ function initBookSettings(){
     get('book-subtitle').value=front.subtitle||'';
     get('book-players').value=front.players||'';
     cover.value=front.coverUrl||'';
-    setTypography(current.typography);
+    setTypography(front.typography||current.typography);
     get('book-error').textContent='';
     preview();dialog.showModal();dialog.scrollTop=0;
   };
@@ -2780,8 +2780,8 @@ async function init() {
     link.setAttribute('aria-busy','true');
     const ok=await doCloudSave();
     link.removeAttribute('aria-busy');
-    if(ok&&!hasUnsyncedChanges())location.assign('./book.html?v=han1');
-    else if(confirm('尚未完成雲端同步，是否先閱讀本機版本？'))location.assign('./book.html?v=han1&local=1');
+    if(ok&&!hasUnsyncedChanges())location.assign('./book.html?v=folio2');
+    else if(confirm('尚未完成雲端同步，是否先閱讀本機版本？'))location.assign('./book.html?v=folio2&local=1');
   });
   document.getElementById('qe-type').addEventListener('change',toggleQuickCustomType);
   enableMobileCloudReader();

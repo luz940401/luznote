@@ -1,0 +1,98 @@
+/* Overlay elements live outside the printed area so handles and tools cannot
+   alter line measures, trigger a page break or enter a copied text selection. */
+.ba-frame,.ba-toolbar,.ba-preview,.ba-caret {
+  position:fixed;
+  z-index:60;
+  user-select:none;
+  -webkit-user-select:none;
+  touch-action:none;
+}
+#spread[contenteditable="true"] .gallery .images,
+#spread[contenteditable="true"] .gallery .illustration {
+  cursor:grab;
+  touch-action:none;
+  -webkit-touch-callout:none;
+  -webkit-user-select:none;
+  user-select:none;
+}
+#spread[contenteditable="true"] .gallery .illustration img {-webkit-user-drag:none}
+.ba-frame,.ba-preview,.ba-caret,.ba-preview * {pointer-events:none}
+.ba-frame {outline:1.5px solid var(--cloth);outline-offset:1px}
+.ba-grip {
+  position:absolute;width:32px;height:32px;transform:translate(-50%,-50%);
+  display:grid;place-items:center;pointer-events:auto;touch-action:none;
+}
+.ba-grip::after {
+  content:"";width:11px;height:11px;border:2px solid var(--cloth);background:var(--paper);
+  border-radius:50%;box-shadow:0 1px 4px #16271e36;
+}
+.ba-nw,.ba-se {cursor:nwse-resize}
+.ba-sw,.ba-ne {cursor:nesw-resize}
+.ba-nw,.ba-ne {top:0}
+.ba-nw,.ba-sw {left:0}
+.ba-se,.ba-ne {left:100%}
+.ba-se,.ba-sw {top:100%}
+.ba-moving .images {opacity:.22}
+.ba-preview {z-index:59;opacity:.83;box-shadow:0 10px 28px #1727214d;background:var(--paper)}
+.ba-preview .images {width:100%;height:100%}
+.ba-caret {background:var(--red);box-shadow:0 0 0 1px var(--paper)}
+.ba-caret::before {content:"";position:absolute;left:-4px;top:-3px;width:8px;height:8px;border-radius:50%;background:var(--red)}
+.ba-toolbar {
+  background:var(--cloth);color:#fff5dd;
+  border:1px solid #1d413d;box-shadow:0 6px 20px -6px #1b291e77;
+  display:flex;align-items:center;gap:1px;
+  padding:3px;border-radius:9px;max-width:calc(100vw - 12px);font-size:14px;
+}
+.ba-toolbar button,.ba-toolbar select {
+  flex:none;display:grid;place-items:center;min-height:36px;cursor:pointer;
+  color:inherit;padding:5px 8px;background:none;border:0;border-radius:5px;font:inherit;
+}
+.ba-toolbar select {background:#183d39}
+.ba-toolbar select option {background:var(--cloth)}
+.ba-toolbar output {text-align:center;font-size:12px;color:#f1d397;min-width:4ch;margin-inline:2px}
+.ba-toolbar button:hover,.ba-toolbar select:hover {background:#ffffff23}
+.ba-toolbar .ba-drag {cursor:grab;touch-action:none}
+.ba-toolbar .ba-drag svg {width:18px;height:18px}
+.ba-toolbar .ba-close {font-size:21px;line-height:1}
+.ba-toolbar .ba-remove {color:#ffceb6}
+.ba-picker .scroll {display:flex;flex-direction:column;gap:10px;padding:16px 21px}
+.ba-picker .scroll>* {flex:none}
+.ba-picker label {display:block;color:var(--soft);font-size:14px}
+.ba-picker :is(input,textarea,select) {
+  display:block;min-height:41px;max-width:100%;width:100%;margin:5px 0 0;
+  padding:7px 9px;font:16px/1.5 var(--adventure-font);
+  background:#fffdf7;color:var(--ink);border:1px solid var(--rule);
+  border-radius:6px;cursor:text;
+}
+.ba-picker textarea {resize:vertical;max-height:25vh}
+.ba-picker select {cursor:pointer}
+.ba-picker .ba-options {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ba-picker .ba-options label {min-width:0}
+.ba-picker .ba-actions,.ba-picker .ba-sources {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ba-picker .ba-actions {border-top:1px solid var(--rule);justify-content:flex-end;padding:10px 15px}
+.ba-picker :is(.ba-actions,.ba-sources) button {border-radius:6px;font-size:14px;padding:8px 13px;min-height:40px}
+.ba-picker .ba-sources button {background:#f1e9d8}
+.ba-picker .ba-sources .ba-source {background:#e0ebe2;color:var(--cloth);font-weight:600}
+.ba-picker .ba-actions .ba-apply {background:var(--cloth);color:#fff4db}
+.ba-picker .ba-actions .ba-default {margin-right:auto;color:var(--red)}
+.ba-picker .ba-note,.ba-picker [role=alert] {margin:0;font-size:13px;color:var(--soft)}
+.ba-picker [role=alert] {color:var(--red)}
+.ba-picker :is([role=alert],.ba-thumbs):empty {display:none}
+.ba-thumbs {display:flex;gap:8px;overflow-x:auto;max-width:100%;padding-bottom:3px}
+.ba-thumbs>div {flex:none;border:1px solid #cfbd9e;border-radius:6px;padding:4px;background:#fffcf4;text-align:center}
+.ba-thumbs :is(img,svg) {display:block;object-fit:contain;width:120px;height:76px;font-size:13px}
+.ba-thumbs button {min-width:39px;min-height:36px;color:var(--cloth);border-radius:4px}
+.ba-thumbs button:enabled:hover {background:#eee4d0}
+@media(max-width:540px),(pointer:coarse) {
+  .ba-grip {width:40px;height:40px}
+  .ba-grip::after {width:15px;height:15px}
+  .ba-toolbar button,.ba-toolbar select {padding:4px 6px;min-height:41px}
+  .ba-picker .scroll {padding-inline:14px}
+  .ba-picker .ba-options {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ba-picker :is(.ba-actions,.ba-sources) button {padding-inline:10px}
+}
+@media(max-width:370px){
+  .ba-toolbar output {display:none}
+  .ba-toolbar button,.ba-toolbar select {padding-inline:5px}
+  .ba-picker .ba-actions {padding-inline:8px;gap:2px}
+}
